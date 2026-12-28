@@ -1,0 +1,10 @@
+stage	observed failure or control	resolution
+signature probes	Four probes had at least one missing identifier, typeclass or mistaken explicit parameter assumption.	Use only verified signatures. Probes are excluded from the project.
+extra Mathlib compilation	First imports failed because the working directory eclipsed the build path.	Pinned source compiled after the build path took priority.
+LaurentAction	Class reducibility warning, unknown type-tag lemma, cast_id parameter mismatch and multiplication rewrites left goals.	The class definition is instance reducible, with explicit tag reduction, implicit cast and a reverse grouping argument.
+LaurentPresentation	The letI binder is inlined in the proposition. Reintroducing it with letI in a proof triggered the style linter.	Use a local let binding.
+LaurentRows	Matrix notation was unavailable. In a second attempt the row rewrite could not infer the function under a lambda.	Open Matrix and give the row function explicitly.
+LaurentSquare	A dependent rewrite failed to convert the finite sum of rows under Finsupp.linearCombination.	Prove a local finite sum identity with the exact Key and ring types.
+ZeroProfile	An instance linter and a basepoint-form mismatch prevented inference of the subsingleton commutator. A second attempt still sought the instance too early.	Use a local subsingleton proof at the actual cover basepoint.
+GeometricLaurent	The projected basepoint and the underlying complement basepoint yielded incompatible inferred instances. A reflexive kernel equality remained open.	Annotate the circuit in the base group and discharge the definitional equality explicitly.
+plait tests	Inverting the cap broke all 12 tested joins. Swapping the parity convention broke ranks in all 12 cases. Orientation reversal failed 12 times. Omitting reversal of the ordinary tail failed 11 times.	A one-letter tail is unchanged by reversal at q=1. This is an expected indistinguishable input.
