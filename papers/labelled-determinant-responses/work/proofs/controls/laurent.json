@@ -1,0 +1,54 @@
+{
+  "first": {
+    "nonunit_miss": [
+      2,
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      2,
+      0,
+      [
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    "wrongrow_miss": [
+      1,
+      [
+        0,
+        1,
+        0
+      ],
+      2,
+      0,
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  "stats": {
+    "minors": 1128,
+    "nonunit_assignments": 45440,
+    "nonunit_miss": 224,
+    "one_site_minor_one": 1,
+    "overpasses": 56,
+    "q1_det_minus1_abs_1": 6,
+    "q1_det_minus1_abs_3": 2,
+    "shear_assignments": 1098360,
+    "shear_miss": 0,
+    "unit4_assignments": 45440,
+    "unit4_miss": 0,
+    "unit5_assignments": 108600,
+    "unit5_miss": 0,
+    "valid_minor_miss": 0,
+    "wrongrow_assignments": 108600,
+    "wrongrow_miss": 540
+  }
+}
