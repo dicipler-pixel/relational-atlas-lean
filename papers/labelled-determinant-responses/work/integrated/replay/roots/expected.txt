@@ -1,0 +1,8 @@
+Rows read 12965 repeated-root knots 697 PD checks 568
+Orders [(1, 450), (2, 575), (3, 98), (4, 23), (5, 8)] silent fours (nullity, next order) [((1, 0), 14), ((2, 1), 3), ((2, 2), 2)]
+Groups by residue [(('additional', 0), 40), (('additional', 1), 102), (('additional', 3), 67), (('controls', 2), 81), (('finite', 0), 62), (('finite', 1), 96), (('finite', 3), 66), (('historical', 0), 16), (('historical', 1), 35), (('historical', 3), 10)] singular doubles 377
+Knots by group [('historical', 60), ('additional', 207), ('finite', 220), ('controls', 81)]
+Sixth-root test [((81, 1, False), 313), ((729, 1, False), 18), ((6561, 2, False), 115), ((6561, 2, True), 78)] historic [(81, 36), (729, 3), (6561, 16)]
+Ordinary colour misses ['12a_298', '12a_396', '12a_594', '12a_634', '12n_388', '12n_582', '12n_813', '13a_1558', '13a_1602', '13a_1973', '13a_2046', '13a_2583', '13n_1461', '13n_2209', '13n_2723', '13n_2927', '13n_3165', '13n_3171']
+Precision e by count [(3, 1), (4, 8), (5, 24), (6, 50), (7, 135), (8, 58), (9, 8), (10, 31), (11, 65), (12, 53), (13, 21), (14, 18), (15, 12), (16, 8), (17, 1), (18, 1), (19, 3), (20, 4), (21, 5), (22, 6), (23, 11), (24, 1)]
+Counterexample to any fixed-modulus converse checked symbolically

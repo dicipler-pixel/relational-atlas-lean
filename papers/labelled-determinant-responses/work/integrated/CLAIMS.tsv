@@ -1,0 +1,28 @@
+id	section	claim	assumptions	status	trace
+I01	2–3	Natural table recovery	Represented table, fixed root and labels	Lean and protected local target	../proofs/CLAIMS.tsv K01
+I02	2.4	Plane projection to signed tree bracket	Regular classical diagram, compatible shading and lift	Written derivation and native components	../proofs/native/lean/Knot/TreeLaw.lean + Classical.lean
+I03	3.2	Permutation criterion and depth at most one	Represented table	Written proof and finite recheck	replay/squares.py, replay/review/roots-response-breaker.py
+I04	4–5	Exact corrected count and optimal binary length	Presented, attainable record, fixed-length distinguishing data	Lean and protected local targets	../proofs/CLAIMS.tsv K02–06
+I05	4	Six sites give four tables, two copies give 32	Explicit abstract systems	Lean, six-site part compared, two-copy case outside comparison	../proofs/extensions/ and ../proofs/controls/Disjoint.py
+I06	4.5	Even graph boundary through nine	Specified labelled graphs and finite predicates	Finite exhaustive	replay/finite.sh
+I07	6	Sharp n−3 and regular realization	Every n at least three in the stated regular class	Lean, protected finite sharpness only	../proofs/CLAIMS.tsv K07–09
+I08	6	Lens, dense smooth views and relabelling	Stated rotations and regularity	Written proof, historical results	../geometry/regular.tex and §6
+I09	7	Scalar transfer, quadratic updates and signed ratio recovery	Use symmetric incidence updates, odd minors for congruences	Written general proof and dimension-specific Lean	../proofs/CLAIMS.tsv K10–11, replay/history/controls.py, replay/squares.py
+I10	8	Six transferable local masks	Three simple crosscuts and common exterior	Written, local formal results, unrestricted false	../geometry/regular.tex and ../proofs/CLAIMS.tsv K12
+I11	9	Signed presentation and determinant agreement	Regular compatible lift, coherent base paths, actual indices	Lean plus ordinary proofs	../proofs/native/lean/WMarked.lean and Knot/Classical.lean
+I12	9	Riley obstruction and repaired four-crossing dictionary	Specified four signed words and coordinate chart	False old statement, written geometric example and historical abstract Lean	replay/history/controls.py and replay/review/tttf.py
+I13	10	Square Laurent presentation	Constructed cyclic cover and chosen degree convention	Lean outside protected targets	../proofs/CLAIMS.tsv K13–15
+I14	10	Ordinary topological comparison and finite profile	Specified cover and Seifert matrix conventions	Written, formal H1 and Fitting comparison open	§10 and replay/review/history-modular.py
+I15	10	Repeated roots and signatures	Pinned database, exact selection and inertia	Finite and ordinary proof	replay/roots/verify.py and expected.txt
+I16	10	Second-digit obstruction and adaptive bound	Exact sixth-root double, integral Seifert data	Written and finite, no fixed-modulus converse	replay/roots/sixth_lift.py and lift.csv
+I17	11	Persistent pairs and two closure mechanisms	249 specified braid words, same other switches	Finite equivalence plus general sufficient moves	../geometry/fox.csv and ../geometry/jones.tex
+I18	11	Transfer blocks and fixed-position minima	Cycle matroid and fixed word operations	Written and finite	replay/history/README.md
+I19	11	Theta grid, potentials and uncertain branches	Archived formulas and supplied inputs	Historical, no new full census	§11, FAILURES.md
+I20	12	Single marked complex coefficient	Fixed gate, gain and cut, common context	Written and finite	../geometry/marked.tex and replay/fourier_context.py
+I21	12	Prime-power criterion and divisor-count minimum	Independent other signs, prescribed pair, fixed exact frequencies	Written and finite	replay/fourier_context.csv and replay/squares.py
+I22	12	Hidden turns and contact analysis	Specified paths, chart, detector and calibration	Written and finite	../geometry/windows.tex and ../geometry/instrument/
+I23	12	34 faces, degree-six deficit, 7-frame cover, quartic correction	Exact supports, stated tilts, fixed homogeneous scalar for quartic	Written and finite	replay/face_cover.py, replay/quartic.py and ../geometry/angular/
+I24	12	Sidon continuation, named windows and marked integer controls	Distinct difference rule and bounded test inputs	Written and finite, historical menu enumeration	§12 and replay/atlas.py
+I25	12	Projector orientation sign and independent link phase	Common frame, normalized pure qubits, independent anchors	Written and finite	replay/atlas.py
+I26	13–16	Global release, human review, external registration	Independent receipts required	Open	GATE.md and ../../gate/RELEASE.json
+I27	4.4	Enhanced component baseline count	Fixed support, factor readings accessible and half-cut shifts	Written corollary, every family through four octahedra, outside Lean	replay/components.py
