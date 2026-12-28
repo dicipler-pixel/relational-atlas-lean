@@ -1,0 +1,23 @@
+lean --version Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+solution SHA256 17fa9fbc2ac239378aab79702ebbea8ec513b543c385d2e0fe4da7396e12b028
+lean -o Solution.olean Solution.lean 
+lean Challenge.lean PairCounts.contrast_change_of_margins : ∀ (a b c d A B C D : Int),
+  A + B = a + b →
+    C + D = c + d →
+      A + C = a + c →
+        B + D = b + d ∧
+          B = b - (A - a) ∧ C = c - (A - a) ∧ D = d + (A - a) ∧ A + D - B - C - (a + d - b - c) = 4 * (A - a)
+'PairCounts.contrast_change_of_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCounts.pooled_nonneg_iff : ∀ (a b c d e f g h x : Int),
+  0 ≤ a + x ∧ 0 ≤ b - x ∧ 0 ≤ c - x ∧ 0 ≤ d + x ∧ 0 ≤ e - x ∧ 0 ≤ f + x ∧ 0 ≤ g + x ∧ 0 ≤ h - x ↔
+    max (max (-a) (-d)) (max (-f) (-g)) ≤ x ∧ x ≤ min (min b c) (min e h)
+'PairCounts.pooled_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rejected mutation 1
+Rejected mutation 2
+leanchecker -v Solution replaying Solution
+
+export 4714361 bytes
+nanoda_bin audit.json 
+Local verification complete.

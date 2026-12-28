@@ -1,0 +1,20 @@
+/-
+What the Pair Keeps, equations (1) and (2).
+The two proof holes here are textual slots. A verifier substitutes the named theorems
+as terms and asks Lean to check these exact independent types.
+-/
+import Solution
+
+/-- Three independent margins of the first layer give the fourth, its signed move
+and its exact gain in diagonal contrast. Only integer arithmetic is needed. -/
+example (a b c d A B C D : Int)
+    (hr : A + B = a + b) (hs : C + D = c + d) (hc : A + C = a + c) :
+    B + D = b + d ∧ B = b - (A - a) ∧ C = c - (A - a) ∧ D = d + (A - a) ∧
+    (A + D - B - C) - (a + d - b - c) = 4 * (A - a) := @FIRST@
+
+/-- At fixed pooled cells, both adjusted layers are nonnegative exactly on this interval. -/
+example (a b c d e f g h x : Int) :
+    (0 ≤ a + x ∧ 0 ≤ b - x ∧ 0 ≤ c - x ∧ 0 ≤ d + x ∧
+     0 ≤ e - x ∧ 0 ≤ f + x ∧ 0 ≤ g + x ∧ 0 ≤ h - x) ↔
+    (max (max (-a) (-d)) (max (-f) (-g)) ≤ x ∧ x ≤ min (min b c) (min e h)) := @SECOND@
+
