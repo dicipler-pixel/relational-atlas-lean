@@ -1,0 +1,7 @@
+Nonnested pairs 20 distinct wall equations 15
+Axes 17 parallel pairs [((1, 1, 1), [[1, -1, -1, -1], [1, 0, 0, 0]]), ((1, 1, -1), [[1, 1, 1, -1], [0, 0, 0, 1]])]
+Vertices, edges, face sizes 58 90 Counter({6: 20, 4: 10, 5: 4})
+Triple intersections recovered 58 max Euclidean vertex error 6.210625648156265e-10
+Five-mark Sidon rulers 11..30 12178
+max difference 4.440892098500626e-16
+gap example [1, 3, 5, 2] distance 0.6030226891555273 nearest normals [[1, 1, -1, 0]]

@@ -1,0 +1,24 @@
+Tent drawing q=2..64, exact segment-pair tests 744996 rotation misses 0
+Negative control q=3, constant-side lenses fail at [1, 2]
+Cubic c=13/96, AB=-1/8, AC=0, BC strictly in (1/8,1/4).
+Smoothstep shear dy lower bound 11/24
+Three disjoint return paths, final top-to-bottom labels [1, 2, 0]
+Boundary transfer equal for all six strict masks only.
+Mask in decimal, positive-c and negative-c closure determinants
+0 3 3
+1 1 1
+2 3 1
+3 1 1
+4 1 1
+5 1 5
+6 1 1
+7 1 1
+8 1 1
+9 1 1
+10 1 5
+11 1 1
+12 1 1
+13 3 1
+14 1 1
+15 3 3
+PASS exact finite controls. The all-q and continuous arguments are in regular.tex.

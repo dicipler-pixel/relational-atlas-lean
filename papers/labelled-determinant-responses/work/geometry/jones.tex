@@ -1,0 +1,216 @@
+\section{Which tied switches give the same closed knot?}
+\label{sec:geom-jones}
+
+The cohort of frozen Section~11.2 supports a geometric conclusion beyond the
+earlier polynomial comparison. It concerns exactly the saved presentations,
+with arbitrary common sign changes at other rows.
+
+\subsection{The finite question}
+
+A letter \(s h\) denotes \(\sigma_h^s\), with \(s\in\{1,-1\}\).
+Order strands from the inner to the outer radius of an annulus.
+In a positive crossing the inner incoming strand passes over the
+outer one. For a word \(w\) of length \(n\), fix \(i<j\) and
+\(S\subseteq\{1,\ldots,n\}\setminus\{i,j\}\).
+Write \(w^T\) for sign changes at \(T\). Compare
+\[
+       \widehat{w^{S\cup\{i\}}}
+       \qquad\hbox{and}\qquad
+       \widehat{w^{S\cup\{j\}}}.
+\]
+The depth of a reading is the least \(|S|\) giving different answers,
+or \(\infty\) if none does. Row labels are one-based. Forget the cut
+and the labels when comparing oriented closures.
+
+\paragraph{Finite theorem.}
+Among the 12,371 pairs from the 249 words in \texttt{braids.json},
+the following tests give exactly the same 1,384 pairs.
+\begin{enumerate}
+\item The determinant depth is infinite.
+\item The oriented closures are ambient isotopic for every common \(S\).
+\item The marked letters are equal, say \(s h\), and at least one of
+the following conditions holds.
+\begin{itemize}
+\item One open cyclic interval between the letters contains
+no letter of absolute index \(h-1\) or \(h+1\).
+\item The only occurrences of absolute index \(h\) are \(i,j\).
+\end{itemize}
+\end{enumerate}
+The third test implies the second for arbitrary braid words, including
+link closures. The second implies the first by isotopy invariance.
+The converse from the first to the third is a finite check.
+Every excluded pair has a separating determinant context of size
+zero or one. No inference of isotopy from scalar agreement is needed.
+
+\paragraph{First geometric argument.}
+After a cyclic recut the interval in the first condition gives a factor
+\(U\) between the two letters. Each letter of \(U\) commutes with
+\(\sigma_h\), either as a power of that generator or by far commutation.
+Sign changes at other rows preserve this property. Hence both
+\(\sigma_h^{-s} U \sigma_h^s\) and
+\(\sigma_h^s U \sigma_h^{-s}\) equal \(U\).
+Move the disjoint letters away and cancel inverse powers
+by Reidemeister II. The two recut words represent the same braid.
+
+\subsection{Two crossings through a spherical collar}
+\label{sec:geom-collar}
+
+Suppose only two letters use the interface between lanes \(h,h+1\).
+After switching either one their signs are \(s_1=-s_2\).
+Place the rows at azimuths \(0,\pi\), preserving cyclic order.
+All other letters act on the inner or the outer lanes separately.
+We exhibit a representative and an ambient isotopy. Intermediate
+links need not stay in braid position.
+
+Write \(c_1=e_x,\ c_2=-e_x,\ u_j=e_z\times c_j\) and take
+\(\delta=1/10\) radian. In the spherical collar of radii 1 to 2,
+use the following two arcs near each \(c_j\), with \(0\le r\le1\):
+\[
+ \begin{split}
+ R &= 1+r,\qquad \theta_j=-s_j\pi r,\\
+ p_j^\pm(r)&=R\bigl(\cos\delta\,c_j
+  \ \pm\sin\delta\,(\cos\theta_j\,u_j+\sin\theta_j\, e_z)\bigr).
+ \end{split}
+\]
+At each radial end the two heights are zero and the endpoints lie
+at angular offsets \(\pm\delta\). In projection along \(e_z\)
+the offsets are
+\(\pm\arctan(\tan\delta\cos(\pi r))\).
+The minus strand runs outward with strictly increasing azimuth.
+The plus strand runs inward with strictly increasing azimuth.
+The projected radius of either strand is \(R f(r)\), with
+\(f=\sqrt{1-\sin^2\delta\sin^2(\pi r)}\). Its derivative is at least
+\[
+    \cos\delta-\pi\sin^2\delta/\cos\delta>0 .
+\]
+Thus projected coincidence requires the same \(r\) and then \(r=1/2\).
+The angular derivatives there have opposite nonzero signs as
+functions of \(r\), so the crossing is transverse. The outward strand
+has height \(s_j R\sin\delta\) there and the other the opposite height.
+This gives exactly the prescribed sign.
+
+The patches are disjoint. During these rows, all spectators
+have projected radii strictly below 1 or above 2, at height zero.
+At each end join the participating strands to ordinary circular
+lanes using disjoint radial graphs over azimuth, inside the unit ball
+on the inner side and outside the radius-two ball on the outer side.
+For instance, use distinct inner radii in \((1/4,3/4)\) and outer
+radii in \((9/4,11/4)\). Only the outermost inner lane and innermost
+outer lane need extend to the patch. Reserve separate small intervals
+for these extensions. Elsewhere realize each remaining row by an
+ordinary half twist in the adjacent lanes with height small enough to
+stay on the assigned side of the collar. This preserves the given
+order and creates no extra crossings. The representative is piecewise
+smooth and strictly monotone in braid angle along each oriented arc.
+For a smooth transverse braid, round the joins in disjoint crossing-free
+neighborhoods by interpolation as graphs over angle. This gives the
+same closed link by local isotopy.
+
+\paragraph{The ambient motion.}
+At time \(t\in[0,1]\), rotate about \(e_x\) by \(-2\pi s_1 t\) inside
+the unit ball, by \(-2\pi s_1t(1-r)\) at spherical radius \(1+r\), and
+by zero outside radius 2. These maps are continuous across both
+spheres, preserve spherical radius and have continuous inverses by
+negating the angles. They give an ambient isotopy starting from the
+identity. At time one the inner ball returns pointwise. Since
+\(c_2=-c_1\), the local angular effect in patch \(j\) is
+\[
+   -s_j\pi r-2\pi s_jt(1-r)\big|_{t=1}\equiv s_j\pi r\pmod{2\pi}.
+\]
+This exchanges the two sign choices and fixes the other braid rows
+at the end. Orientations are carried along the arcs. The argument works
+for every common context and for interior and boundary interfaces.
+
+\paragraph{Independent boundary check.}
+For the last interface this is also the ordinary exchange move
+\(X a Y a^{-1}\longleftrightarrow X a^{-1}Y a\),
+where \(a=\sigma_{m-1}\) in an \(m\)-strand braid and \(X,Y\)
+use only the first \(m-1\) strands. The first interface reduces to the
+last by reversing lane indices, a half turn of the braid cross-section
+that preserves crossing signs. For comparison see L.~Ng and D.~Thurston,
+\emph{Grid Diagrams, Braids, and Contact Geometry}, Section~2.2.
+One direct check uses \(b=\sigma_m\) on the added strand.
+Cyclic recuts and conjugations are denoted by \(\sim\). Then
+\[
+\begin{aligned}
+ X a Y a^{-1}
+ &\sim a X a Y a^{-2}
+ \ \xrightarrow{\text{stabilize}}\ a X a Y a^{-2} b\\
+ &\sim X a Y a^{-2} b a
+ = X a Y b a b^{-2}
+ \sim b^{-2}X a b Y a\\
+ &= X a b a^{-2}Y a
+ \sim a^{-2}Y a X a b
+ \ \xrightarrow{\text{destabilize}}\ a^{-2}Y a X a
+ \sim X a^{-1}Y a .
+\end{aligned}
+\]
+Here \(b\) commutes with \(X,Y\), and \(aba=bab\).
+
+\subsection{Enumeration and the separate phase controls}
+
+The following partition gives precedence to the commuting case.
+\[
+\begin{array}{lrr}
+ \text{Geometric certificate}&\text{Pairs}&\text{Paired contexts}\\ \hline
+ \text{Commuting interval}&1{,}148&517{,}174\\
+ \text{Two occurrences, first interface}&21&7{,}908\\
+ \text{Two occurrences, last interface}&158&102{,}916\\
+ \text{Two occurrences, interior}&57&26{,}560\\ \hline
+ \text{Total}&1{,}384&654{,}558
+\end{array}
+\]
+The permutation of each word is a single cycle, unchanged by sign switches.
+The enumeration covers 537,848 assignments and 8,657,086 paired contexts.
+The determinant and ordinary Jones measurements give the following
+minimum depths, with \(\zeta_d=\exp(2\pi\mathrm{i}/d)\).
+\[
+\begin{array}{lrrr}
+ \text{Reading}&0&1&\infty\\ \hline
+ |V(-1)|&9{,}943&1{,}044&1{,}384\\
+ V(t)\ \text{or}\ V(\zeta_7)&10{,}265&722&1{,}384\\
+ |V(\zeta_7)|&10{,}049&938&1{,}384\\
+ V(\zeta_5)&10{,}252&735&1{,}384
+\end{array}
+\]
+Of the 2,428 initial determinant ties, the complex seventh-root reading
+immediately splits 322 across 51 words and 307 individual switches.
+The magnitude splits 109 and also loses three earlier distinctions.
+The fifth-root value adds the 322 but loses 13 earlier distinctions.
+Of the 322 gains, 213 compare distinct reciprocal polynomials.
+For the saved \(6_3\) word \((-1,-1,2,-1,2,2)\), switching position
+1 or 5 gives \(t+t^3-t^4\) or \(t^{-1}+t^{-3}-t^{-4}\).
+These have equal magnitude on the unit circle. No specialization of
+the full polynomial distinguishes a persistently equal pair. Orders
+five and seven were selected retrospectively.
+
+\paragraph{Independent evaluation.}
+In \texttt{jones.py}, let \(x\) be the negative-letter mask and \(y\)
+the horizontal-smoothing mask. Count the circles \(c(y)\) by alternating
+between fixed closure wiring and the local smoothing matching.
+With \(\Delta=-A^2-A^{-2}\), the bracket is
+\[
+ \sum_y A^{n-2|x\mathbin{\oplus} y|}\Delta^{c(y)-1}.
+\]
+This is a convolution on the Boolean cube. The Walsh multiplier at
+frequency weight \(b\) is
+\((A+A^{-1})^{n-b}(A-A^{-1})^b\) by factoring over bits.
+The second unnormalized transform contributes a factor \(2^n\), divided
+out exactly. Integer magnitudes through these transforms are bounded by
+\(2^{3n+\max c-1}\) using coefficient sums of the factors and the
+transform lengths. The code checks the exponent is below 63.
+Normalize by \((-A^3)^{-(n-2|x|)}\) and set \(t=A^{-4}\).
+For prime order \(d\), fold coefficients modulo \(d\) and subtract
+the last residue from all others, using
+\(1+t+\cdots+t^{d-1}=0\). Apply the same test to
+\(V(t)V(t^{-1})\) for squared magnitudes. The common exponent shift in
+storage cancels in each comparison. Inverting every braid sign reflects
+the Laurent coefficients, as verified on the whole catalogue. This
+mirror check makes no choice of based meridian or deck action in
+frozen Section~11.1.
+
+The signed, marked paths may distinguish two runs even when the final
+oriented closures are isotopic. The isotopies above have no requirement
+to preserve a reader, a marked time or the two marked rows during the
+motion. Neither the cardinality nor the converse classification is
+asserted for other catalogues.

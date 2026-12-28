@@ -1,0 +1,16 @@
+degree 2 coefficients 6 initial, with Z90, with R [6, 6, 6]
+degree 4 coefficients 15 initial, with Z90, with R [15, 15, 15]
+degree 6 coefficients 28 initial, with Z90, with R [17, 24, 28]
+11 added primitive axes (signs interchangeable) [(4, -1, -9), (8, 5, 3), (11, -1, 5), (9, -4, -1), (5, -3, 8), (3, -6, 2), (1, -9, -4), (3, 1, 23), (1, 5, -11), (3, 8, -5), (5, 11, 1)]
+raw integer determinant of 28 independent rows 1439400370190891357107455653816527131226962593028022032359447592960000000000
+First orientation, equal at 34 signed directions
+Second orientation, different on 16 of 17 axes
+Rotated (1,1,1)/sqrt(3) yields 16/3176523 715216/3176523 ratio 44701
+knot face 5, eye face 31, primitive native then world (5, 31, 1, -1, -1, -1, -1, -1)
+exact degree-six rank 17
+exact degree-six rank 27
+middle P -8/27 intensities 19/27 35/27 augmented rank 28
+bound on |P| 1000/3267
+sign -1 Gram leading minors [5/8, 25/64, 35/256, 49/1024, 735/4096, 9261/16384, 9261/65536] positive definite
+sign 1 Gram leading minors [5/8, 25/64, 35/256, 49/1024, 735/4096, 9261/16384, 9261/65536] positive definite
+P is harmonic of degree 6. Both intensities are mixtures of squared cubic harmonics.

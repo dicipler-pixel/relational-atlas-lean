@@ -1,0 +1,303 @@
+\section{Regular projections and what survives a local move}
+\label{sec:regular-geometry}
+
+The reference here is the frozen 27 December manuscript,
+Sections~2.2, 6, 8 and 11.1. A site has two visits $l<r$ in traversal
+order. A positive turn means that the ordered traversal tangents
+have positive determinant. The overpass bit specifies which visit
+lies above. Each switch follows a named pair of strands.
+
+\subsection{An explicit smoothing for every extremal word (K08--K09)}
+
+\paragraph{Proposition.}
+For each $q\ge1$ the word in Section~6.1 has a regular one-periodic
+$C^1$ realization with the prescribed rotation. We index ordinary
+letters from zero, as in the source visit function. Write
+$O=o_0\cdots o_{q-1}$. Use $abObaO^R$ for even $q$ and $abOabO^R$ for
+odd $q$. The positive turns are exactly $a$ for even $q$, $b$ for odd
+$q$, and the $o_i$ with odd $i$.
+
+\paragraph{Proof.}
+At $q=1$ take the polar curve
+$(2+\cos 3t)(\cos 2t,\sin 2t)$, $0\le t\le2\pi$. Its positive
+radius and nonzero angular speed imply regularity. Distinct visits to
+the same point must differ by $\pi$ modulo $2\pi$. Equality of the
+radii requires $\cos 3t=0$. The first visits occur at
+$t=\pi/6+k\pi/3$ for $k=0,1,2$. The ordered tangent determinant is
+$-24\sin 3t$, giving signs $-,+,-$ for $a,b,o_0$. Rescale the
+period to one with seam at zero.
+
+For $q\ge2$, use the vertices of Section~6.2, with $m=(q-1)/2$,
+$H=10q$, $a=(m,-H)$, $b=(m,H)$ and $o_i=(i,0)$. Number each
+edge by the visit it enters, starting with edge 0 entering $a$.
+Replace each $\sin(\pi t)$ in the layout by $T(t)=2\min(t,1-t)$
+on $[0,1]$. The two arcs of a lens are
+\[
+  (i+t,(-1)^{i+1}T(t)/10),\qquad (i+t,(-1)^iT(t)/10).
+\]
+Traverse the first toward the right and the second toward the left.
+The first $a,b$ edge bulges right and the other bulges left, using
+$(m\pm2qT(t),-H+2Ht)$ in the direction specified by the word.
+Connect each ordinary endpoint to both $a$ and $b$ by straight
+segments.
+
+The lens interiors are separated by their strips and by the sign of
+their height. With $d(x)=\min(x,q-1-x)$ in the chain strip, the lens
+heights have magnitude at most $d(x)/5$ and the connector magnitudes
+equal $Hd(x)/m$. At $x=0,q-1$ only the intended endpoints coincide.
+At height $y$ the connector offsets from $m$ have magnitude
+$m(1-|y|/H)$, while the bulge offsets have magnitude
+$2q(1-|y|/H)$. At lens heights the latter exceed $m$. This excludes
+all unintended intersections.
+
+Define acute angles $\alpha,\gamma,\phi$ by their tangents
+$1/5,5,H/m$, in increasing order. Write $U,V$ for the first and
+second outgoing rays, $u,v$ for the corresponding incoming rays
+pointed \emph{away} from the vertex. The angles below are modulo
+$2\pi$. In the last two rows $e=(-1)^i$.
+\[
+\begin{array}{c|cccc}
+ &U&u&V&v\\ \hline
+ a,\ q\ \text{even}&\gamma&\pi-\phi&\phi&\pi-\gamma\\
+ a,\ q\ \text{odd}&\gamma&\pi-\phi&\pi-\gamma&\phi\\
+ b,\ q\ \text{even}&\pi+\phi&-\gamma&\pi+\gamma&-\phi\\
+ b,\ q\ \text{odd}&\pi+\phi&-\gamma&-\phi&\pi+\gamma\\
+ o_0&-\alpha&\phi&-\phi&\alpha\\
+ o_i,\ 0<i<q-1&-e\alpha&\pi-e\alpha&\pi+e\alpha&e\alpha\\
+ o_i,\ i=q-1&\pi+e\phi&\pi-e\alpha&\pi+e\alpha&\pi-e\phi
+\end{array}
+\]
+Reading counterclockwise from $U$ gives $U,V,u,v$ for the stated
+positive turns, $U,v,u,V$ for the negative ones. The original sine
+layout has the same ordering with $\tan\alpha=\pi/10$ and
+$\tan\gamma=10/\pi$. Its lens bound follows from
+$\sin(\pi t)\le\pi\min(t,1-t)$ and its bulge bound from
+$\sin(\pi t)\ge T(t)$.
+
+\paragraph{The disk replacement.}
+Use the polygonal layout for the construction. Around every crossing
+and every bend take a disk of radius $R$ meeting only the short radial
+segments incident there. Such disjoint disks exist by finiteness and
+the separation just proved. In each disk list the ray angles
+$\theta_0<\cdots<\theta_{h-1}<\theta_0+2\pi$, where $h=4$ at a
+crossing and $h=2$ at a bend. Set $\beta_j=\theta_0+2\pi j/h$.
+Let $S(v)$ equal zero for $v\le0$, $3v^2-2v^3$ on $[0,1]$ and one
+for $v\ge1$. At radius $r$ replace ray $j$ by the angle
+\[
+ \beta_j+S(3r/R-1)(\theta_j-\beta_j).
+\]
+Every angular gap, including the last to the first plus $2\pi$, is
+a convex combination of strictly positive gaps. Distinct branches
+therefore meet only at the center. The radial derivative has component
+one along the radius, so each branch is regular. It agrees with the
+old ray near the boundary and is straight near the center. Each
+traversal joins opposite rays there. At a crossing the two lines are
+perpendicular with the required order, while a bend becomes one
+regular arc. Arclength parametrization and linear rescaling to period
+one now give a $C^1$ immersion, with seam inside the surviving part
+of edge 0. Each crossing disk contributes exactly one double point.
+No other double points or triples occur.
+
+Thus the event-to-letter map is bijective. Its left visits at $a,b,o_i$
+are $0,1,i+2$, its right visit at $o_i$ is $2q+3-i$, and its right
+visits at $a,b$ are $q+2,q+3$ in the order specified by parity. Each
+sign above is the one in Section~6.2 with zero-based ordinary indices.
+\hfill$\square$
+
+\paragraph{What transports.}
+For a bijection of labels, rename both visits of each letter and send
+each switch set to its image. Alternation is preserved, so the matrix
+is conjugated by a permutation. Rank, component count and the bit
+budget are unchanged. A prescribed lift exists directly by assigning
+opposite heights at each pair of visits with disjoint smooth parameter
+bumps. The only possible coincidences of the space curve project to
+these pairs and their heights differ. Connectivity is immediate from
+the word. Over $\mathbb F_2$ all ordinary rows equal $e_a+e_b$.
+For even $q$ the distinguished rows agree. For odd $q$ their sum
+is $e_a+e_b$. In either case the rank is two since a distinguished
+row has a nonzero ordinary coordinate. Applying the fixed-projection
+count of Sections~4.1 and 6.3, with its stated presentation and completion
+hypotheses, gives $2^{q-1}$ tables. This is a mathematical construction.
+Building the corresponding formal projection term is a separate task.
+
+A recut exchanging the two visits at a site toggles both turn and
+first-visit overpass. Parameter reversal also negates both tangents,
+preserving their determinant before exchanging visits. Hence the
+exclusive-or sign is unchanged after consistent relabelling. Planar
+reflection changes turn alone and height negation changes overpass
+alone. Each complements the oriented signs globally. The determinant
+magnitude survives by the mirror law of Section~2.1. An ordered record with
+a specified start can still change. None of these computations chooses
+a based meridian conjugator or a deck-action branch in Section~11.1.
+
+\subsection{Three crosscuts and six transferable height orders (K12)}
+
+\paragraph{Disk proposition.}
+Let three simple regular arcs in an oriented closed disk have distinct
+endpoints on its boundary and interiors in its interior. Each pair
+meets once, transversely, with three distinct intersection points.
+Assume a clear exterior and consecutive local visits along each arc.
+Then the signed local crossing data have one of the two templates of
+Section~8.4 up to a common boundary labelling, traversal reversals and the
+choice of overpasses. No slope assumption is needed.
+
+\paragraph{Proof.}
+A proper arc separates a disk into two sides by the Jordan curve
+theorem. Each other arc switches sides exactly once, hence the ends
+of every pair alternate around the boundary. Between the two ends of
+one arc lie exactly one end of each of the other two. Their order on
+the complementary boundary interval is forced by their own
+alternation. A boundary chart therefore places $A,B,C$ from top to
+bottom on the left and $C,B,A$ from top to bottom on the right.
+Use a positively oriented chart and temporarily direct each arc from
+left to right. The positive side of an arc is its local left side,
+containing the upper boundary interval. For $i<j$ the strand $j$
+starts below $i$ and ends above it, so
+$\det(D_i,D_j)>0$ at their unique crossing.
+
+Write $X=AB$, $Y=AC$, $Z=BC$ and use $<_i$ for order on strand $i$.
+Then
+\[
+ X<_A Y\quad\Longleftrightarrow\quad X\text{ lies above }C
+ \quad\Longleftrightarrow\quad X<_B Z .
+\]
+Likewise $X<_B Z$ is equivalent to $Z$ lying above $A$, which is
+equivalent to $Y<_C Z$. Here \emph{above} refers to a component of
+the cut disk, independently of the actual shape of the arcs. All three
+comparisons therefore agree. With starts $0,2,4$ the respective
+pairs of slots for $X,Y,Z$ are
+\[
+ ((0,2),(1,4),(3,5))\qquad\text{or}\qquad
+ ((1,3),(0,5),(2,4)).
+\]
+For an arbitrary traversal reverse the slot pair on each reversed
+strand. For $i$ over $j$, the negative tangent-determinant bit is
+$r_i\oplus r_j\oplus [j<i]$ where $r_i$ is its reversal bit.
+A reversed plane chart adds the same bit at all three sites.
+This proves the correspondence. \hfill$\square$
+
+\paragraph{Boundary response.}
+In the integral Fox presentation an overpassing colour $u$
+and an incoming underpassing colour $v$ give outgoing colour $2u-v$.
+On two adjacent levels the transfer from top to bottom is
+\[
+ S_0=\begin{pmatrix}2&-1\\1&0\end{pmatrix},\qquad
+ S_1=S_0^{-1}=\begin{pmatrix}0&1\\-1&2\end{pmatrix},
+\]
+where 0 puts the upper input over. Let $S_{i,b}$ act by $S_b$ on
+levels $i,i+1$ of a triple, with levels numbered from 1. Relative
+to $A$ over $B$ over $C$, write $x,y,z$ for the switches of $X,Y,Z$.
+The two orders just proved permit elimination in order $XYZ$ or
+$ZYX$ respectively, regardless of any horizontal backtracking.
+Their boundary maps are
+\[
+ S_{1,z}S_{2,y}S_{1,x},\qquad S_{2,x}S_{1,y}S_{2,z}.
+\]
+For $000$ both send $(u,v,w)$ to $(2u-2v+w,2u-v,u)$.
+Writing $L=S_{1,0}$ and $R=S_{2,0}$, this is $LRL=RLR$.
+Taking inverses gives $111$. Multiplication on the left by $L^{-1}$
+and on the right by $R^{-1}$ gives
+$RLR^{-1}=L^{-1}RL$. Interchanging $L,R$ and taking inverses gives
+all four mixed acyclic cases. Thus both boundary maps agree for
+exactly the six strict height orders, with failure for the other
+two witnessed below.
+
+Every local output variable eliminated here has unit coefficient.
+Keeping the boundary variables gives identical reduced integral
+presentations after imposing any common exterior relations in these
+six cases. Consequently the Fox determinant agrees for each such
+choice, including a common choice of exterior switches. We use the
+knot determinant convention given by the torsion order of the abelian
+group presented by the arc generators and Fox relations. Equivalently
+this is the gcd of minors one below full size of a square corank-one
+presentation, by Smith reduction. This argument concerns determinant
+readings on matched entries. It does not assert that an arbitrary
+switch preserves the existence of one strict height order.
+
+\subsection{An explicit closed test at the two excluded masks}
+
+\paragraph{Cubic disk.}
+On $I=[-1/2,1/2]$ take $y_A=-x$, $y_B=x^3+c(1-4x^2)$, $y_C=x$ at
+heights $2,1,0$, where $|c|\le13/96$. These are the curves of
+Section~8.4. For $c>0$, $f=y_B+x$ has $f'\ge1-4c\ge11/24$.
+It changes sign between $-1/4$ and 0. The function $g=y_B-x$
+is concave on $[-1/2,0]$ and positive at both ends. On $[0,1/2]$
+its derivative is at most $-1/4$ and $g(0)>0>g(1/4)$.
+Thus the crossings occur once each, transversely, in order $XYZ$.
+At $c=13/96$ the first root is $-1/8$ and the last is strictly
+between $1/8$ and $1/4$. Central rotation gives the opposite order
+for negative $c$, and $c=0$ has only the ordinary triple with slopes
+$-1,0,1$.
+
+\paragraph{A fixed exterior.}
+The original endpoints stay fixed but the middle strand's endpoint
+derivatives vary. To glue to a single regular exterior, multiply
+$c(1-4x^2)$ by $\chi(x)=1-S(8(|x|-1/4))$. All crossings are in
+$|x|<1/4$. Farther out the new middle graph interpolates between
+the original and the zero-parameter graphs, both strictly between
+the outer ones. This gives common collars. In space the change
+from parameter zero is the shear
+\[
+ (x,y,z)\longmapsto
+ (x,y+c(1-4x^2)\chi(x)\eta(y)\zeta(z),z),
+\]
+where $\eta(y)=1-S((|y|-1/8)/(3/8))$ and
+$\zeta(z)=1-S(2|z-1|)$. It moves the middle strand as prescribed
+since $|x^3|\le1/8$ there. Both outer strands are fixed.
+The middle coordinate has $y$ derivative at least $1-4|c|\ge11/24$.
+As this change is the identity off a compact set it gives a $C^1$
+ambient isotopy supported in the window, with a regular space curve
+even at the projected triple.
+
+On each side extend the graphs along their endpoint tangents to
+$|x|=9/16$, then by straight interpolation in rank order to levels
+$1,0,-1$ at $|x|=15/16$. Continue horizontally to $|x|=1$.
+Both strips preserve the strict order.
+Append a crossing $E$ on $x=1+t$, $0\le t\le1$, with projected
+ordinates $1-S(t), S(t), -1$, respectively, the first passing
+over the second. For $d=1,2,3$ return level $h=2-d$ from $(2,h)$
+to $(-1,h)$ through
+\[
+ (2+d,h),\quad(2+d,1+d),\quad(-1-d,1+d),\quad(-1-d,h).
+\]
+These returns are disjoint by nesting. Round the finitely many
+exterior corners in disjoint empty disks. The two-ray construction
+above suffices at the straight corners. The crossing $E$ has
+horizontal tangents at the joins to the collars and returns.
+Interpolate space heights on the free segments, constant near each
+prescribed crossing. The final top-to-bottom labels are $B,C,A$,
+a three-cycle, giving one closed component.
+
+At either regular endpoint each switch mask is individually
+realizable by local height changes. Add the bit $e$ at $E$ and
+set $m=x+2y+4z+8e$ with $x,y,z$ again denoting the switches.
+Left multiply each boundary map by $S_{1,e}$ to obtain $U$.
+The return imposes $(U-I)v=0$ on the input colours.
+For example $m=2$ gives the two matrices $U-I$
+\[
+ \begin{pmatrix}5&-3&-2\\4&-3&-1\\-1&0&1\end{pmatrix}
+ \quad\text{and}\quad
+ \begin{pmatrix}1&-3&2\\0&1&-1\\-1&4&-3\end{pmatrix}.
+\]
+The gcds of their order-two minors are 3 and 1. Across all sixteen
+masks the unequal triples $(m,D_+,D_-)$ are precisely
+$(2,3,1),(5,1,5),(10,1,5),(13,3,1)$.
+Thus one regular closed example distinguishes equality on all
+strict-height entries from equality of the entire labelled table.
+At the exceptional entries a common strict ranking is impossible.
+This construction leaves tangencies, extra intersections and general
+singular disks outside the correspondence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{regular.pdf}
+\caption{The cubic on $I^2$ at the two extremes and at the triple,
+in the same units on both axes. White breaks mark overpasses.
+Below, the collared positive side with unrounded returns and the
+computed determinant values. Shading identifies the four cyclic
+entries. The diagrams use the equations above. Integer minors,
+independent of rendering resolution, give the table.}
+\label{fig:regular-closure}
+\end{figure}
+
+

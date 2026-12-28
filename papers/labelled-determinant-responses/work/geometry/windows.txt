@@ -1,0 +1,20 @@
+Gate from the marked seam, A/B/C: (-1,) (-1, 1, 1, 1, 1, 1, 1) (-1, -1, -1, -1, -1)
+even-12-0 -1 -1 -5
+even-120-0 -1 -1 -5
+even-126-0 -1 2 -5
+even-126-1/4 -1 5 -5
+even-131-0 -1 4 -5
+even-132-0 -1 5 -5
+placed-12 -1 5 -2
+placed-18 -1 5 -5
+126, offset 1/4 step (not 1/4 cycle), B = 2
+Ports after Z, XZ, ordered undo, wrong undo DABC ADCB ABCD CDAB
+Cube clearance control 0.034648 -0.03711035754551501
+Face 17, entry and exit in radians ('0.000186402583469658', '0.000358344468955479')
+Uniform minimum 36543. Unknown offset, 4 grids of 11520. Zero offset misses both contacts. Half step hits the interior.
+Differences between signed words [(16, '25 -5 27 -20 1 -12', '25 -5 30 -20 1 -12')]
+Critical yaw tangent 0.26447695536640 lead 0.24782781869540293 edge-distance threshold 0.02287753160007613
+331 local comparisons: 179 on 27 and 152 on 30. Unresolved at four radii 2 8 15 38
+Trigger 1/127 local edge distance 0.0238596640505 next 27 changed 1/48 30
+Trigger 1/97 local edge distance 0.0204430998061 next 30 changed 1/128 27
+Uniform strip 0.264 <= u <= 0.265 [25, -5, 'entry', -20, 1, -12]

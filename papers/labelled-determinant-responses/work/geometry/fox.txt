@@ -1,0 +1,1 @@
+{'assignments': 537848, 'contexts': 8657086, 'tied_contexts': 654558, 'tied': 1384, '1': 1044, '0': 9943}

@@ -1,0 +1,253 @@
+\section{What a marked observation can predict}
+\label{sec:marcwin}
+The same oriented trefoil, read from the same starting parameter, gives
+\emph{sixteen consecutive identical signed words} in two runs. The next
+word changes at its third contact. Here we show exactly what extra reading
+predicts this change, and why any fixed number of past words can fail if
+the increment is allowed to shrink. These are assertions about a moving
+reader. No switch of an overpass is involved.
+
+\subsection{A one-bit decision on a real edge}
+In the Knot Layers v4 convention, replace each stored vertex $(x,y,z)$ by
+$(z,y,-x)$. For the first three listed points $a,b,c$ of face $i$, set
+$n_i=N/(N\cdot a)$, where $N=(b-a)\times(c-a)$. We use the decimal
+vertices as rationals. At scale $s$ the closed detector has inequalities
+$n_i\cdot q\le s$. Number the faces from 1. Traverse
+\[
+ p(t)=\big((1.32+0.78\cos 3t)\cos 2t,
+ -(1.32+0.78\cos 3t)\sin 2t,0.78\sin 3t\big),
+ \qquad 0\le t<2\pi .
+\]
+Put $q=R_y(-\theta)p$, $u=\tan(\theta/2)$ and $s=0.627$.
+A positive face number means an entry and a negative number an exit.
+A shared edge gives one event carrying a set of faces. Contact without
+a side change is recorded separately. We omit event times from the word.
+
+\paragraph{Proposition (calibrated threshold).}
+On the strand arc $w=\tan((t-\pi/2)/2)\in[7/8,179/200]$
+there is a unique entry for every $u\in[0.23,0.28]$. At
+\[
+ 0.264476955366397560978<u_*<0.264476955366397560979
+\]
+the entry meets faces $27,30$ together. Below it the entry is on 27,
+above it on 30. Suppose $0.230\le u\le0.263$ and the next yaw increment
+is $2\arctan(1/64)$. Measure the perpendicular distance $d$ in face 27
+from this entry to the edge with 30. The next entry is on 27 for $d>d_c$,
+on 30 for $d<d_c$ and on both at equality, where
+$0.02287753159<d_c<0.02287753161$.
+
+\paragraph{Proof.}
+Write $f_i=n_i\cdot q-s$. Clearing the positive factor
+$(1+w^2)^5(1+u^2)$ gives polynomials $P_i$ of bidegree at most $(10,2)$.
+For reproducibility the trigonometric numerators follow from
+$e^{it}=\mathrm i(1+\mathrm i w)^2/(1+w^2)$ and
+$e^{i\theta}=(1+\mathrm i u)^2/(1+u^2)$.
+The following are strict rational Bernstein coefficient checks across
+the entire rectangle, implemented in \texttt{windows.py}, function
+\texttt{arc}. Every other $P_i$ is negative. For $i=27,30$ the
+two $w$ ends have signs $+,-$, and
+$(1+w^2)\partial_w P_i-10w P_i<0$. Moreover
+$(1+u^2)\partial_u P_i-2uP_i$ is negative for 27 and positive for 30.
+Thus the unique roots $w_{27},w_{30}$ respectively decrease and increase
+in $u$. Entry is at the later root. Bisection of $w_{27}$ and evaluation
+of $P_{30}$ on its bracket give opposite signs at the two quoted
+bounds on $u_*$. Strict monotonicity gives the unique switch.
+
+Put $v=n_{30}-(n_{30}\cdot n_{27})n_{27}/\|n_{27}\|^2$.
+The projection $q-f_{30}v/\|v\|^2$ satisfies the other 32 strict
+inequalities by the same coefficient test. The distance to the finite
+edge is therefore $d=-f_{30}(w_{27}(u),u)/\|v\|$ and decreases strictly.
+One step with half-tangent $h$ sends $u$ to
+$T_h(u)=(u+h)/(1-uh)$. Evaluating $d$ at $T_{-1/64}(u_*)$
+by interval bounds on the squared distance gives the stated threshold.
+This proves the rule only on the specified arc, range and increment.
+\hfill$\square$
+
+\paragraph{First separating event.}
+Start at $u_0=1/127$ and $u_0'=1/97$. Apply $T_{1/64}$ repeatedly.
+All six contacts match at every frame $0$ through $15$.
+At frame $15$ both words are
+$(25,-5,27,-20,1,-12)$, but the distances are approximately
+$0.02385966405$ and $0.02044309981$. At frame $16$ the first word
+persists and the second replaces $27$ by $30$. Hence zero supplementary
+bits cannot decide these two futures from the past words alone.
+One threshold bit suffices on this pair. With exact absolute yaw supplied,
+the decision needs no new measurement.
+
+The full words use four quarter-period charts
+$w=\tan((t-k\pi/2)/2)$, $0\le w\le1$. Dyadic subdivision discards a cell
+if one plane is strictly outside or every plane is strictly inside.
+An isolated event requires one active polynomial, opposite endpoint signs
+and a single sign variation in its Bernstein coefficients, with all
+others strictly inside. The positive-binomial change of basis and
+Descartes' rule give one simple root. The check aborts on unresolved cells.
+The actual words are in \texttt{marked\_history.csv}.
+
+On $u=0.2300,0.2301,\ldots,0.2630$, direct root order after advancing
+agrees with the distance decision in all 331 cases (179 on 27 and 152 on 30).
+The intervals $d\pm\epsilon$ straddle the threshold in $2,8,15,38$
+cases for $\epsilon=0.0001,0.0005,0.001,0.0025$ respectively.
+All are retained in \texttt{seam.csv}. Using $h=1/48$ on run one
+or $h=1/128$ on run two reverses its forecast. The calibration matters.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{edge.pdf}
+\caption{The two active faces in the archived shell, the decreasing distance in the 331-point sweep and the complete signed histories. A and B mark the current readings before the first disagreement. The horizontal line is the critical distance for this step.}
+\end{figure}
+
+\paragraph{Corollary (arbitrarily long word agreement).}
+For each finite $L\ge1$ there are two initial yaws and one common
+positive increment giving $L$ identical full words followed by different
+ones. Indeed on $0.264\le u\le0.265$ the full word is
+$(25,-5,\ast,-20,1,-12)$, where $\ast$ is the entry above.
+The function \texttt{strip} certifies this uniformly. It removes the
+special rectangle from the four charts and subdivides the remaining
+$w$ intervals with all yaw coefficients retained. On each root cell
+the single candidate has opposite endpoint signs and strictly monotone
+Bernstein coefficients in $w$ for every yaw, while all other planes
+are strictly inside. Take $\theta_*=2\arctan u_*$. Start at
+$\theta_*-(L+1/2)\delta$ and $\theta_*-(L-1/2)\delta$, with
+$\delta>0$ small enough to stay in the strip through step $L$.
+Steps $0,\ldots,L-1$ are below the switch. Step $L$ straddles it.
+This allows $\delta$ to depend on $L$. It gives no fixed-increment
+infinite ambiguity.\hfill$\square$
+
+\subsection{A hidden turn and a side observation}
+Use the same meridian $r=1.32+0.78\cos 3t$, $Z=0.78\sin 3t$.
+With $x=t/(2\pi)$ write $X+\mathrm iY=r\exp(2\pi\mathrm i L(x))$.
+Set $H(v)=10v^3-15v^4+6v^5$ on $[0,1]$ and extend by the endpoint
+constants. For $j=\lfloor 3x\rfloor$ the three saved curves have lifts
+\[
+ L_A=-x,\qquad L_B=-x+2\{j+H(18x-6j-4)\},\qquad L_C=-5x .
+\]
+Their signed windings about the marked axis are $-1,+5,-5$.
+To see that $B$ is embedded, $L_B-5x$ is a twice continuously
+differentiable function of meridian phase $3x$ modulo one. Add that
+function to the azimuth in turns of the uniform $(5,3)$ curve, scaled
+by a parameter from zero to one and a smooth radial cutoff equal to
+one at tube radius $0.78$, supported between radii $0.4$ and $1.1$.
+The torus has major radius $1.32$. The map extends by identity,
+has inverse by subtraction, and the uniform curve is embedded by
+coprimality. Curve $C$ reverses the azimuth of that uniform model.
+
+The six positions and parameter derivatives of $A,B$ agree on each
+horizontal section $Z=0,0.26,0.39$, since the ramps lie below
+$-0.78\sqrt3/2$. Even at the bottom the three tangency positions agree
+because $H(1/2)=1/2$, although the velocities differ. More generally
+any finite prescribed list of horizontal levels can be defeated by
+compressing the ramp into an interval of meridian phase avoiding all
+their preimages, with the same total advance. This permits unbounded
+angular speed across examples.
+
+At $Z=-0.78\cos(\pi/12)$, let $W$ be the outer unit
+direction divided by the inner unit direction, cubing the ratio to
+remove the choice of point on either three-point ring.
+The two ramp arguments are $1/4,3/4$. Since $H(1/4)=53/512$,
+the inner and outer shifts are $+53\pi/128,-53\pi/128$ modulo $2\pi$.
+Thus $|W_B-W_A|=2\sin(31\pi/128)$. This compares coordinates directly.
+
+The side gate $Y=0$, $X>0$ counts an increasing azimuth as positive.
+At the marked seam $A,B$ cross backwards once. On each ramp
+$L'_B=-1+1080v^2(1-v)^2$ changes sign from negative to positive and
+back. Throughout ramp $j$ the lift lies between $2j-1$ and $2j+2$,
+starting below $2j$ and ending above $2j+1$. Both integer levels
+are crossed once, forward. Off the ramps there are no other events.
+The first extra contact occurs at $x\simeq0.23686954607$.
+Curve $C$ crosses backwards five times. Exact rational brackets appear
+in \texttt{side\_hits.csv}. Recutting cyclically permutes the event list.
+Reversing traversal reverses it and negates each sign.
+
+\paragraph{Sampling control.}
+Summing principal increments in $[-1/2,1/2)$ on 120 equally spaced
+times from zero reports $-1$ for $B$. On 126 samples, shifting by
+a quarter \emph{cycle} gives $+5$ while a quarter \emph{sample step}
+still gives $+2$. For a common schedule exact on all three curves,
+18 samples suffice and are necessary for this estimator.
+Take $x=j/3+(4+v)/18$ modulo one for $j=0,1,2$ and
+\[
+ v\in\{0,9/25,1/2,16/25,182/75,316/75\}.
+\]
+Every absolute lift increment is at most $67/135<1/2$ by direct
+substitution. Dropping the last two positions per sector gives $-2$
+on $C$. Conversely, exact recovery of $C$ forces every gap to be
+at most $1/10$ since all its wrapping corrections are nonpositive.
+Then every correction for $B$ is nonnegative, so every increment
+must be less than $1/2$. In each ramp the open strip $1/5<v<4/5$
+has time width $1/30$. The nearest samples bracketing the whole strip
+are at most $7/30$ apart. Its advance between those samples is at least
+$2[H(4/5)-H(1/5)]-7/30>3/2$. Thus at least three samples lie strictly
+inside each strip. The last such sample to the next strip's first spans
+more than $3/10$, requiring at least four steps. Counting the internal
+and intervening steps gives $3(2+4)=18$. This is a model-specific
+sampling result. Axis winding alone does not classify knots.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{windows.pdf}
+\caption{Two independent angular records. A shows the first ramp of the hidden lift and the two increasing side crossings there. B shows the measured indicator and its nine-mode Fourier reconstruction on the original gap reader. Shading marks the continuous winning interval.}
+\end{figure}
+
+\subsection{Contacts, clearance and the reference frame}
+\paragraph{A missed entry and exit.}
+At scale $0.57$, center $(c,0,0)$ and local-to-world quaternion
+proportional to $(1,1/2000,1,-1/2000)$, face 17 has residual
+\[
+ f_{17}=\frac{3999999(c-p_x)+4000p_y}{4000001}-0.57.
+\]
+For $c=2.6700008$ its two simple zeros occur at
+$t\simeq0.00018640258347,0.00035834446896$.
+The check in \texttt{grazing} isolates all real roots after clearing
+$(1+w^2)^5$ for $w=\tan(t/2)$, checks the leading coefficient at
+$t=\pi$, and proves all 33 other planes strictly inside on
+$0\le w\le1/3840$. The interior is the single open interval between
+the roots. A uniform 11,520-step grid from zero misses both events.
+A half-step shift detects the interior. With unknown common offset,
+four quarter-spaced grids suffice and three arbitrary starts fail,
+because the interval has length strictly between $1/4$ and $1/3$
+of a grid period. For a single grid the minimum for every phase is
+36,543 by comparing the interval length with one grid spacing.
+Changing $c$ to $2.6700009$ gives no contact. Setting the two small
+quaternion entries to zero and $c=2.67$ gives a single double touch at
+the seam, with no side change.
+
+\paragraph{An attached crossing.}
+For $a=0.17324$ label the four ports clockwise in the listed
+order $(-a,a,0),(a,a,0),(a,-a,0),(-a,-a,0)$ as $A,B,C,D$.
+The square bipyramid with tips $(0,0,\pm0.19)$ contains the arcs
+$(\pm av,av,\pm0.115\cos^2(\pi v/2))$ for $|v|\le1$ by the
+mean value bound $\cos^2(\pi v/2)\le(\pi/2)(1-|v|)$.
+The carrier radius is below $0.246$. Extend a core turn of angle
+$\alpha$ to radius $r$ by using
+$\alpha\max(0,\min(1,(0.280-r)/0.034))$.
+Every intermediate map preserves radius, has inverse by negating the
+angle and fixes the exterior from $0.280$ onward. This is an ambient
+isotopy for any initially embedded attached strands. The exact plane
+norms are below $1.000001$, so throughout the motion the carrier
+has clearance above $0.323999$ and the moving region above $0.289999$
+from the centered shell of scale $0.57$. Stationary leads may cross
+the detector intentionally.
+
+A world $z$ quarter-turn followed by a world $x$ half-turn gives port
+strings $DABC$ then $ADCB$. Undoing $x$ then $z$ retraces every point.
+Undoing $z$ then $x$ leaves $CDAB$, even though all slots fit.
+For a separate square rotating in a cube of half-width $1.2a$, the
+clearance $a(1.2-\cos t-\sin t)$ is positive at both ends of the
+quarter-turn and negative halfway. Endpoint fit alone therefore fails.
+
+\paragraph{A bearing control from the named paths.}
+In the $z=0$ chart let $q=\sin(\pi/8)/\sin(\pi/4)$,
+$a=\sqrt q$, $b=a e^{\mathrm i\phi}$.
+Path $AB$ follows $ta$ then $(a+tb)/(1+t\bar a b)$,
+$0\le t\le 1$ on each leg. Interchange $a,b$ for $BA$ and rotate
+copy $j$ by $\mathrm i^j$. At both $\phi=3\pi/8$ and $7\pi/8$
+the argument of $1+q e^{\mathrm i\phi}$ equals $\pi/8$ by
+$q\sin(\phi-\pi/8)=\sin(\pi/8)$. Thus the endpoint bearings of
+$AB,BA$ are $\phi/2\mp\pi/8$. The two sets of eight bearings coincide,
+so every common subsequent rotation gives the same unlabelled film of
+extended rays. Yet $AB0$ at the first setting and $BA3$ at the second
+both point at $\pi/16$ with different radii. Their squared radii
+$2q(1+\cos\phi)/(1+2q\cos\phi+q^2)$ give a first radius above $0.93$
+and a second below $0.54$. These bounds follow by squaring the
+half-angle radicals. The first endpoint is beyond the $0.57$ shell
+by face 4, whose first coordinate exceeds $0.90$ and second is positive.
+The second endpoint is inside by the plane norm bound. The finite paths
+and their extrapolated directions therefore answer different questions.

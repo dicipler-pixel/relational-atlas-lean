@@ -1,0 +1,1 @@
+{'words': 249, 'rows': 2579, 'blocks': 1611, 'selected': 968, 'bit_tests': 414, 'pairs': 1384, 'contexts': 654558}

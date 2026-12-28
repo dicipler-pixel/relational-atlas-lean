@@ -1,0 +1,2 @@
+shift False nodes 72 max depth 6 PASS strict crossing condition through 45 degrees
+shift True nodes 94 max depth 10 PASS strict crossing condition through 45 degrees

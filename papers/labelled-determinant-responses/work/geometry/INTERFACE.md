@@ -1,0 +1,28 @@
+# Geometry to proof integration
+
+Jeromie Beasley · 28 December 2026 · Working insert, AI-assisted
+
+This is a supplement to the [shared claim ledger](../../gate/CLAIMS.tsv). The frozen manuscript, proof project and release manifest are unchanged. Local PASS means the specified test ran or the scoped mathematical argument is supplied. The integrated proof and release remain open.
+
+## Cross-check against the proof lane
+
+I read the corrected [proof interface](../proofs/INTERFACE.md), the native statements at [76dfabb](https://github.com/dicipler-pixel/relational-atlas-lean/tree/76dfabb6068356b1ef566828bd34f295dd9cb5a5/papers/labelled-determinant-responses/work/proofs/native/lean) and the [five-target project at b40e4ac](https://github.com/dicipler-pixel/relational-atlas-lean/tree/b40e4ac9b0aa3aa22ddca1f91b4f8862b56faa28/papers/labelled-determinant-responses/work/proofs/palomar). This is a comparison against checked-in sources and receipts. I did not independently run their kernel or Comparator.
+
+| Ledger | Geometry-side result | Limit |
+|---|---|---|
+| K01 | PASS convention. In `Pairs.Agree` use the empty observation, singles avoiding the root, and unordered distinct pairs avoiding the root. That is 1 + n(n−1)/2 readings. | The earlier wording “all singles” would add an observation. The current interface corrects it. The conclusion is equality of represented magnitude functions. |
+| K02–03 | PASS convention. The three targets short_fibre, optimal_selection and minimum use Presented and a separate Completion. The binary cost is n − rank − component count, at most the truncated n − 3. | This graph is an interlacement graph. The transposition graph in the marked section solves another query problem. Its parity cost cannot be substituted for k(A). |
+| K04–06, K10–11 | OPEN in the full ledger. No changes. | The new Fox calculations supply no general completion or all-size signed Goeritz proof. |
+| K07–09 | PASS for the mathematical construction in [regular.tex](regular.tex). Set q = m+1, n = q+2. With hubs a,b and zero-based ordinary indices the word has all hub-to-ordinary edges, no ordinary edges and hub edge q mod 2. This matches Family.A with a = none and b = some none. Rank two, one component, cost q−1. | The five-target exact_sharpness theorem uses Witness.D in a finite model. The all-q smoothing and general reindexing still need a formal bridge. No specific four-strand plat parametrization is required by this proof. |
+| K12, G2–3 | PASS within the three-crosscut hypotheses and for any common compatible exterior at each of six strict height orders. FAIL for unrestricted table equality. With mask x + 2y + 4z + 8e, 2 and 13 give 3 versus 1, 5 and 10 give 1 versus 5. | The cyclic masks are separate regular endpoint assignments. They do not lift a strict-height triple move. General singular disks, arbitrary global moves and formal geometry remain OPEN. |
+| K13–15 | OPEN for independent integration. Native Knot.Geometry.ClassicalProjection.marked_wirtinger (file WMarked.lean) requires a site, a lift and a complement point. Use its common path for all marked meridians. | Neither an empty diagram nor arbitrary independently chosen stems are covered by the nonempty-site statement. No new claim about the standard Alexander module, first homology or Fitting ideals. |
+| K16, G6 | PASS finite pair classification by geometric moves, detector and mirror controls. The 1,384 entries have explicit isotopies in every common context. | The proof does not infer isotopy from Jones equality. Basepoint and inverse/deck branches, TTTF realization and formal transport remain OPEN. |
+| K17, G8 | PASS on the stated mesh, span, ordered-path, window and threshold controls. | The data do not prove a full variable-ratio path or general clearance. The old blind-pair and variable-prefix results outside these tests retain their original status. |
+| K18 | PASS for the specified marked observation, exact first-event formulas, comparison budgets and corrective integer controls. | Results depend on fixed gain, cut, orientation, observer and model. No attribution of intrinsic switch history to the closed knot. |
+
+## Geometric assumptions that must survive editing
+
+* In [Classical.lean](../proofs/native/lean/Knot/Classical.lean) the period is one, with a regular C¹ parametrization on the real line, no internal return to the seam, only doubles and a nonzero derivative cross product at each event. Regular §5.1 produces this by a seam in a free edge and normalized arc length, with a separate polar realization for q = 1. A cornered implementation of the marked reader is used only for the instrument.
+* In [Projection.lean](../proofs/native/lean/Knot/Projection.lean) an event uses 0 < t₁ < t₂ < 1. [RegularDrawing.lean](../proofs/native/lean/Knot/RegularDrawing.lean) orders derivatives at those two times. The positive ordered determinants occur at a for even q, b for odd q and odd ordinary indices. A recut can swap the local visit order. Carry site labels, heights, both derivatives, the root and switch addresses along that permutation.
+* For K16 revise the final sentence of frozen §11.2's second paragraph. The polynomial-only obstruction still holds, but the saved presentations admit a separate geometric resolution. To see the distinction, compare the isotopies in §3 with the measured times in §4. A turn can move the reader relative to the strands.
+* In K18, the lower boundary is strict. With L = 3^k, the EOE path starting at 2L reaches 3L+1. With L = 9, the six-step path from 22 reaches 34 and 52. Both cross the upper boundary. “Never leaves the shell” is false in both cases. Use “does not fall below L in this window.” No inference between the integer and geometric systems is needed.

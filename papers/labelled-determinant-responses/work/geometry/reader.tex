@@ -1,0 +1,110 @@
+\section{How the 34 faces arise}\label{sec:reader}
+\subsection{Gap constraints and a fixed instrument}
+Take five ordered marks with fixed endpoints and four positive
+successive gaps $g=(g_1,g_2,g_3,g_4)^t$. Each positive pair difference
+is an interval sum. Use the isometric chart $\delta g=H\,\delta x$,
+\[
+ H=\tfrac12\begin{pmatrix}
+ 1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1
+ \end{pmatrix}.
+\]
+The columns are orthonormal and sum to zero individually. A collision
+has equation $w^tg=0$ with $w$ the difference of two interval indicators.
+A proper containment cannot give equality inside the positive orthant.
+Of the $\binom{10}2$ pairs, 20 survive this test. Removing duplicates
+up to sign leaves 15 equations. Add four gap-collapse rows $e_j$.
+Their projections $H^tw$ yield 17 unoriented directions. The only
+parallel identifications, up to signs, pair $e_1$ with $(1,-1,-1,-1)^t$
+and $e_4$ with $(1,1,1,-1)^t$. This enumeration follows by taking
+the ten intervals $[i,j)$ for $0\le i<j\le4$ and reducing the integer
+vectors $2H^tw$ by their gcd and first nonzero sign.
+
+For both unit normals $n$ of each direction take $n\cdot x\le1$.
+Each face is active since $x=n$ is strict on the other 33.
+The origin is interior. The normals span, so the intersection is bounded.
+The mesh in \texttt{nest/shape.raw} has 58 vertices and 90 edges,
+with 10 quadrilaterals, four pentagons and 20 hexagons.
+Intersecting independent triples of planes numerically recovers all
+58 stored vertices within $6.3\cdot10^{-10}$ in Euclidean distance.
+The listed mesh and the ideal inequalities are distinct numerical
+conventions. Exact tuple lookup on the stored vertices under
+$(x,y,z)\mapsto(-x,-y,z)$ gives 29 transpositions. On the oriented
+face lists modulo cyclic rotation this same map gives 17 transpositions.
+Central inversion reverses the face cycles.
+
+For a unit direction $N$, the first collision is the least positive
+$-w^tg/(w^tHN)$. For a valid starting point off all walls, minimizing
+over directions gives $\min_w|w^tg|/\|H^tw\|$ by Cauchy--Schwarz.
+A signed normal already attains this bound. Bending can still reveal
+a new \emph{label} along a steered ray. The comparison of both minima
+on 12,178 five-mark Sidon inputs of spans 11 through 30 has maximum
+floating discrepancy below $5\cdot10^{-16}$.
+
+\subsection{What the angle samples actually contain}
+The Inward Eye and Knot Lab have different face orders. Eye 31 is
+Knot 5, with native normal $(1,-1,-1)/\sqrt3$. The knot scene
+applies $(x,y,z)\mapsto(z,y,-x)$ before yaw.
+The full conversion is in \texttt{angular/faces.csv}. We use the same
+directions for two experiments in different spaces.
+
+Use the stored in-plane basis rows $A$, radius $r$, edge rows $B_j$,
+and flat unit normal $n$. On the ring set
+\[
+ u=\tfrac34r(\cos\theta,\sin\theta)^t,\quad
+ q_j=1+B_ju,\quad P=\prod_jq_j,\quad
+ N=n+2srP\,A^t\nabla P .
+\]
+This is the unnormalized normal to the height $-srP^2$.
+Maximize the positive rates $-w^tHN/(w^tg)$, retaining equalities.
+Their common normalization does not affect the winner. In the original
+discrete scan a new label must be a unique winner absent even from
+flat ties. Among 96 archived rulers, at sag $s=0.02$ three change a
+local first hit and none gains a new global label. At $s=0.08$ those
+counts are 69 and one. This covers $96\cdot34\cdot256\cdot2=1,671,168$
+rays with numerical tolerances stated in \texttt{sector/rays.py}.
+
+\paragraph{The exceptional input.}
+The marks $(0,12,17,27,30)$ give $g=(12,5,10,3)^t$. On Eye 31
+the flat winner $g_1=g_3+g_4$ occurs under two interval labels.
+The new winner is $g_2=g_3$. Here is a continuous test on the saved
+face, treating its decimal values as rational. With $t=\tan(\theta/2)$
+the four factors have denominator $1+t^2$. Multiplying the rates by
+$(1+t^2)^7$ gives polynomials of degree at most 14 affine in $s$.
+At $s=0$ and $2/25$, both candidate rates are positive and each
+strictly exceeds all other rates except the duplicate of the first.
+The certificate checks a positive constant term, no real roots and
+positive degree-14 leading term for every required strict difference.
+The leading term covers $\theta=\pi$. Affinity extends the comparisons
+to the whole interval.
+
+The difference of the two surviving rates is strictly in favour of
+the flat label at $s=0.042182842$ and has two simple roots enclosing
+a win for its competitor at $s=0.042182843$. Affinity from zero
+therefore brackets the onset. Root intervals over the rationals are
+in \texttt{sector/proof.txt}. At $4.2183\%$ the winning interval,
+approximately $(103.37059^\circ,104.01947^\circ)$, falls entirely
+between samples 73 and 74. A zero sampled indicator cannot encode it.
+
+At $8\%$ the sector runs from about $40.54252^\circ$ to $190.16694^\circ$.
+The 256 sampled bits $b_j$ are one precisely at $j=29,\ldots,135$.
+With $\widehat b_k=\sum_j b_j\exp(-2\pi\mathrm i jk/256)$, the DC
+sum is 107. Pairing terms about index 82, or summing the geometric
+series, gives $-\arg\widehat b_1=115.3125^\circ$ modulo a turn.
+The plotted inverse uses only $k=0,\pm1,\ldots,\pm4$ and the factor
+$1/256$. Overshoot is a truncation effect. This example was selected
+after scanning the catalogue.
+
+\paragraph{An independent halfway test.}
+For homogeneous sextics in world coordinates the evaluations on
+the signed directions have rank 17 of 28. Adding a $45^\circ$ yaw
+gives rank 27 by exact elimination over $\mathbb Q(\sqrt2)$.
+The missing polynomial is proportional to
+\[
+ D=xz(x^2-z^2)(x^2+z^2-10y^2).
+\]
+It vanishes at both sets. On Knot 5 yawed by $\theta$ it takes the
+value $-8\sin(4\theta)/27$. Thus one measurement at $22.5^\circ$
+raises the rank to 28. The matrix rows are the monomials
+$x^iy^jz^{6-i-j}$ for $i,j\ge0$, $i+j\le6$. This rank calculation
+concerns a specified finite function space. It does not reconstruct
+an arbitrary field or a knot.

@@ -1,0 +1,8 @@
+degree 2 coefficients 6 initial, with Z90, with R [6, 6, 6]
+degree 4 coefficients 15 initial, with Z90, with R [15, 15, 15]
+degree 6 coefficients 28 initial, with Z90, with R [17, 24, 28]
+11 added primitive axes (signs interchangeable) [(4, -1, -9), (8, 5, 3), (11, -1, 5), (9, -4, -1), (5, -3, 8), (3, -6, 2), (1, -9, -4), (3, 1, 23), (1, 5, -11), (3, 8, -5), (5, 11, 1)]
+raw integer determinant of 28 independent rows 1439400370190891357107455653816527131226962593028022032359447592960000000000
+First orientation, equal at 34 signed directions
+Second orientation, different on 16 of 17 axes
+Rotated (1,1,1)/sqrt(3) yields 16/3176523 715216/3176523 ratio 44701

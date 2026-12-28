@@ -1,0 +1,25 @@
+center 0 0 0 yaw 0 nodes 262 signed faces [29, -5, 27, -11, 23, -12]
+  +29  quadrant 0   w interval [2061172,2061173]/2^22   t approx [0.913522897, 0.913523281] rad
+   -5  quadrant 0   w interval [2749179,2749180]/2^22   t approx [1.160401421, 1.160401754] rad
+  +27  quadrant 1   w interval [3665669,3665670]/2^22   t approx [3.007281741, 3.007282012] rad
+  -11  quadrant 2   w interval [282094,282095]/2^22   t approx [3.275903284, 3.275903758] rad
+  +23  quadrant 3   w interval [872947,872948]/2^22   t approx [5.122783826, 5.122784283] rad
+  -12  quadrant 3   w interval [1430267,1430268]/2^22   t approx [5.369662193, 5.369662620] rad
+center 0 0 0 yaw 45 nodes 264 signed faces [19, -9, 30, -20, 1, -12]
+  +19  quadrant 0   w interval [2085002,2085003]/2^22   t approx [0.922654992, 0.922655375] rad
+   -9  quadrant 0   w interval [2740781,2740782]/2^22   t approx [1.157597773, 1.157598107] rad
+  +30  quadrant 1   w interval [3764175,3764176]/2^22   t approx [3.033604450, 3.033604714] rad
+  -20  quadrant 2   w interval [226687,226688]/2^22   t approx [3.249580376, 3.249580851] rad
+   +1  quadrant 3   w interval [879082,879083]/2^22   t approx [5.125586945, 5.125587402] rad
+  -12  quadrant 3   w interval [1408921,1408922]/2^22   t approx [5.360529787, 5.360530216] rad
+center .20 .05 0 yaw 0 nodes 176 signed faces [22, -6, 1, -7]
+  +22  quadrant 1   w interval [3421906,3421907]/2^22   t approx [2.939453746, 2.939454033] rad
+   -6  quadrant 2   w interval [376739,376740]/2^22   t approx [3.320755018, 3.320755491] rad
+   +1  quadrant 3   w interval [1129328,1129329]/2^22   t approx [5.238419484, 5.238419929] rad
+   -7  quadrant 3   w interval [1330196,1330197]/2^22   t approx [5.326608142, 5.326608576] rad
+center .20 .05 0 yaw 45 nodes 174 signed faces [31, -18, 7, -12]
+  +31  quadrant 1   w interval [3419795,3419796]/2^22   t approx [2.938849250, 2.938849537] rad
+  -18  quadrant 2   w interval [399003,399004]/2^22   t approx [3.331281278, 3.331281751] rad
+   +7  quadrant 3   w interval [1113582,1113583]/2^22   t approx [5.231412164, 5.231412610] rad
+  -12  quadrant 3   w interval [1302344,1302345]/2^22   t approx [5.314518000, 5.314518435] rad
+PASS all four continuous controls with exact sign tests.

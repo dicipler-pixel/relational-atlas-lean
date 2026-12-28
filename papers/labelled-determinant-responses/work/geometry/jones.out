@@ -1,0 +1,13 @@
+words, pairs, assignments, paired contexts, persistent contexts 249 12371 537848 8657086 654558
+depths (-1 = persistent): determinant, Jones=complex7, magnitude7, complex5, count
+-1 -1 -1 -1 1384
+0 0 0 0 9927
+0 0 0 1 13
+0 0 1 0 3
+1 0 0 0 109
+1 0 1 0 213
+1 1 1 1 722
+gains, distinct words, distinct switches, reciprocal 322 51 307 213
+certificates [('commuting', 1148), ('exchange-left', 21), ('exchange-right', 158), ('interior-two', 57)]
+recut splits [('sign_cyclic', 1212), ('sign_dihedral', 1140), ('signed_cyclic', 1310), ('signed_dihedral', 1263)]
+active slots 621 [(0, 3), (1, 20), (2, 103), (3, 99), (4, 22), (5, 2)]
