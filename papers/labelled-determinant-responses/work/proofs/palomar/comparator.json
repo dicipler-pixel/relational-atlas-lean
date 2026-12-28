@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Knot.Bracket.reconstruct",
+    "Knot.Protocol.short_fibre",
+    "Knot.Protocol.optimal_selection",
+    "Knot.Protocol.minimum",
+    "Knot.Protocol.exact_sharpness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

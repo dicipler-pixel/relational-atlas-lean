@@ -1,0 +1,131 @@
+version: v0.4
+project:
+  name: "Labelled determinant responses and sharp supplementary information"
+  description: >-
+    On a common finite labelled site set, two signed determinant tables obeying
+    the mixed-difference, mirror and graph-bracket identities coincide whenever
+    the normalized four-valued readings agree at the empty set, singletons and
+    pairs avoiding one fixed site. For a presented binary system with a diagonal
+    completion, the short binary record leaves exactly 2^k full tables across
+    presentations, where k is the site count minus the binary adjacency rank
+    and the number of components. A single choice of k supplementary edge
+    readings away from the omitted site works at every start. No shorter
+    fixed-length binary encoding suffices. The upper bound k ≤ n−3, using
+    natural subtraction, is attained for every n ≥ 3 by an explicit finite
+    family with two distinguished sites.
+  authors:
+    - Jeromie Beasley
+  responsible_maintainers:
+    - Jeromie Beasley
+  license: MIT
+classification:
+  arxiv: [math.GT, math.CO]
+  msc2020: [57K10, 05C50]
+sources:
+  - title: "Labelled determinant responses: reconstruction, optimal information, and geometric realizations"
+    authors: ["Jeromie Beasley"]
+    type: paper
+    relationship: formalizes
+    id: "https://github.com/dicipler-pixel/relational-atlas-lean/blob/3b7a86cb4e9aa7d0308a61e66f67e57c1017f882/papers/labelled-determinant-responses/FINAL-PAPER.md"
+    note: >-
+      The 27 December 2026 manuscript synthesizes earlier work, including
+      prior formal proofs. This selection covers the finite statements in
+      sections 3, 4.1, 5 and 6.1. Priority and novelty are undetermined.
+related_formalizations:
+  - id: "urn:sha256:e66df23c366ddd2ae750a2e829f055c841f358c7bc76d685ae1e35d93897c7a1"
+    relationship: builds-on
+    note: >-
+      The owner's earlier Knot-Wirtinger Lean source archive supplies the
+      22-module finite proof closure reproduced here. The reconstruction,
+      uniform selection and optimal encoding proofs predate this project.
+      Two additional declarations assemble results with the precise short
+      fibre and extremal family conclusions. The source ledger documents
+      the import changes required for independent statement checking.
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI Codex agents used the owner's manuscript, AI-assisted earlier
+        formalization, Lean, Mathlib and local verification tools. Tasks
+        included statement selection, assembly proofs, proof replay,
+        cross-checking, adversarial testing and metadata preparation.
+review:
+  status: agent-reviewed
+  notes: >-
+    A second Codex agent reviewed the finite statement scope and omitted-site
+    quantifiers against the manuscript. The builder had prior access to the
+    source proofs. Human sign-off and independent registry review remain open.
+scope:
+  included: [K01, K02, K03, finite-sharpness]
+  known_gaps:
+    - "No formal claim about arbitrary knot drawings, ownership of a word or classification of knots."
+    - "Presented and Completion are separate hypotheses for the fibre and bit results."
+    - "No theorem here constructs a regular projection or a standard Alexander module."
+    - "The code function is total on natural numbers. The intended determinant normalization is for positive odd values."
+    - "A designated site is required. There is no zero-site reconstruction claim."
+    - "The upper bound and the exponent use natural subtraction."
+    - "No executable optimal edge selection algorithm is asserted."
+    - "No Palomar submission or acceptance is claimed."
+status:
+  scope: "Finite reconstruction, fibre cardinality, optimal supplementation and explicit sharp examples."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Knot.Bracket.reconstruct
+      file: Knot/Bracket.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Knot.Protocol.short_fibre
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Knot.Protocol.optimal_selection
+      file: Knot/Protocol.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Knot.Protocol.minimum
+      file: Knot/Protocol.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Knot.Protocol.exact_sharpness
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    See the five alignment notes and the scope limitations above. These targets
+    formalize an algebraic interface. Topological inputs are not proved here.
+alignment:
+  namespace: Knot
+  statements:
+    - source: "§3, Theorem 1"
+      lean: Knot.Bracket.reconstruct
+      module: Knot.Bracket
+      status: proved
+      note: "Represents is required only for the two particular starts. The omitted site is an element of the common type."
+    - source: "§4.1, Theorem 4"
+      lean: Knot.Protocol.short_fibre
+      module: Solution
+      status: proved
+      note: "The completion need only be given for the reference matrix. Both subtractions are natural."
+    - source: "§5, Theorem 6, sufficiency"
+      lean: Knot.Protocol.optimal_selection
+      module: Knot.Protocol
+      status: proved
+      note: "A single selection works on each fibre separately. It may depend on the omitted site."
+    - source: "§5, Theorem 6, minimality"
+      lean: Knot.Protocol.minimum
+      module: Knot.Protocol
+      status: proved
+      note: "The code may depend on the fixed fibre. The theorem gives both directions for binary encodings of length l."
+    - source: "§6.1, Theorem 7, adjacency and table assertions"
+      lean: Knot.Protocol.exact_sharpness
+      module: Solution
+      status: proved
+      note: "The signed lift, matrix, completion, rank, connectedness and fibre size are algebraic. Spherical realization requires separate evidence."

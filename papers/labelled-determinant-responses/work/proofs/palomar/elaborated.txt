@@ -1,0 +1,39 @@
+@Knot.Bracket.reconstruct : ∀ {ι : Type} [inst : Fintype ι] {A : ι → ι → Bool} {x y : ι → Bool} [inst_1 : DecidableEq ι]
+  {B : ι → ι → Bool} {D E : Finset ι → ℕ} {r : ι},
+  Knot.Bracket.Represents A x D →
+    Knot.Bracket.Represents B y E → Knot.Pairs.Agree r (Knot.Bracket.code ∘ D) (Knot.Bracket.code ∘ E) → D = E
+@Knot.Protocol.short_fibre : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : ι → ι → Knot.Count.F}
+  {D : (ι → Knot.Count.F) → ℕ} {p : ι → Knot.Count.F},
+  Knot.Cut.Completion A p →
+    Knot.Response.Presented A D →
+      ∀ (r : ι) (x : ι → Knot.Count.F),
+        Nat.card ↑(Knot.Protocol.fits r (Knot.Response.low D x)) = 2 ^ Knot.Count.cost A ∧
+          Knot.Count.cost A = Fintype.card ι - Knot.Count.rho A - Nat.card (Knot.Components.Component A) ∧
+            Knot.Count.cost A ≤ Fintype.card ι - 3
+@Knot.Protocol.optimal_selection : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : ι → ι → Knot.Count.F}
+  {D : (ι → Knot.Count.F) → ℕ} {p : ι → Knot.Count.F},
+  Knot.Cut.Completion A p →
+    Knot.Response.Presented A D →
+      ∀ (r : ι),
+        ∃ g,
+          ∀ (x : ι → Knot.Count.F), Set.InjOn (Knot.Protocol.observe g) (Knot.Protocol.fits r (Knot.Response.low D x))
+@Knot.Protocol.minimum : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : ι → ι → Knot.Count.F}
+  {D : (ι → Knot.Count.F) → ℕ} {p : ι → Knot.Count.F},
+  Knot.Cut.Completion A p →
+    Knot.Response.Presented A D →
+      ∀ (r : ι) (x : ι → Knot.Count.F) (l : ℕ),
+        Nonempty (↑(Knot.Protocol.fits r (Knot.Response.low D x)) ↪ Fin l → Knot.Count.F) ↔ Knot.Count.cost A ≤ l
+Knot.Protocol.exact_sharpness : ∀ (m : ℕ),
+  Fintype.card (Knot.Site m) = m + 3 ∧
+    Knot.Response.Presented (Knot.Family.A (Fin (m + 1))) (Knot.magnitude m) ∧
+      Knot.Cut.Completion (Knot.Family.A (Fin (m + 1))) (Knot.Family.p (Fin (m + 1))) ∧
+        Knot.Count.rho (Knot.Family.A (Fin (m + 1))) = 2 ∧
+          Nat.card (Knot.Components.Component (Knot.Family.A (Fin (m + 1)))) = 1 ∧
+            Knot.Count.cost (Knot.Family.A (Fin (m + 1))) = m ∧
+              ∀ (r : Knot.Site m) (x : Knot.Site m → Knot.Count.F),
+                Nat.card ↑(Knot.Protocol.fits r (Knot.Response.low (Knot.magnitude m) x)) = 2 ^ m
+'Knot.Bracket.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Protocol.short_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Protocol.optimal_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Protocol.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Protocol.exact_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local export-mode comparison only. Registry verification, source sandbox build and owner release remain open.",
+  "project_build": {
+    "method": "Fresh direct lean -j1 compilation from source using the pinned Mathlib environment, no prior project object files in the final proof build.",
+    "sources": "sources.tsv",
+    "modules": 22,
+    "solution_exit": 0,
+    "challenge_exit": 0,
+    "statement_holes": 5,
+    "challenge_sha256": "864f5fbdf8efd72125abee5b14518161ab32413b6bdefc5963e95da5dc70875f",
+    "solution_sha256": "4c921d7e873db988fc63f658c613bcd6334d2e1c297e50a55f374e5d2791c590",
+    "axiom_report": "elaborated.txt",
+    "type_match": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "exporter": "lean4export 3.1.0",
+    "targets": [
+      "Knot.Bracket.reconstruct",
+      "Knot.Protocol.short_fibre",
+      "Knot.Protocol.optimal_selection",
+      "Knot.Protocol.minimum",
+      "Knot.Protocol.exact_sharpness"
+    ]
+  },
+  "comparison": {
+    "transport": "Offline x86_64 Linux guest running stock Lake. Identical host and guest lean, lake, leanchecker, leanexport and nanoda_bin executable hashes.",
+    "exports": "exports.sha256",
+    "guest_os": "Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux",
+    "bubblewrap": "0.12.0",
+    "isolated": true,
+    "config_sha256": "523bbe20fde1d383983fdbca708a2872b0ae81c59d5150bdaca22e5d6e45a153",
+    "guest_receipt_sha256": "d20d9bc0fb08978d984e6e109bce881331f1395722a8bf4cf39dfbe861104c1a",
+    "command": "lake comparator --challenge-from-export Challenge.jsonl --solution-from-export Solution.jsonl",
+    "result": [
+      "ISOLATED",
+      "Challenge.jsonl: OK",
+      "Solution.jsonl: OK",
+      "comparator.json: OK",
+      "Running nanoda kernel on solution",
+      "nanoda kernel accepts the solution",
+      "Running Lean default kernel on solution",
+      "Lean default kernel accepts the solution",
+      "Your solution is okay!",
+      "RUN_RESULT=0"
+    ],
+    "comparator_exit": 0,
+    "emulator_exit": 0
+  },
+  "standalone": {
+    "command": "con-ron --verified --jobs=2 Solution.jsonl",
+    "exit": 0,
+    "sha256": "755373e9d412f5341a3fd67e2fccd1d4cb4d9e4cf07a66f6ddc40f3e1051ee21",
+    "result": [
+      "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul",
+      "con-ron: accepted 16876 declarations (--verified)"
+    ]
+  },
+  "negative": {
+    "change": "Replace short_fibre bound n−3 by n−4",
+    "challenge_sha256": "ec5438a5fc12a57d0328816097a1ea18d5274133cd7401043158aadb79a2556e",
+    "export_sha256": "bada7d8e527e315220bf18d2f0c244156696c80b67882dc110970369a29cef8a",
+    "exit": 1,
+    "result": "error: Challenge and solution theorem statement do not match: 'Knot.Protocol.short_fibre'"
+  },
+  "executable_sha256": {
+    "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+    "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
+    "con-ron": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec"
+  }
+}
