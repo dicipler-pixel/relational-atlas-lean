@@ -1,0 +1,19 @@
+id	section	claim	scope	dec27_evidence	final_gate
+K01	3	Full-valued reconstruction	Labelled tables; not words or knot types	Prior formal	OPEN fresh kernel and Comparator
+K02	4	Exact binary fibre and n−3 bound	Presented plus separate Completion; natural truncation	Prior formal	OPEN fresh kernel and Comparator
+K03	5	Optimal k(A) off-root supplementary bits	Existential selection; additional observations	Prior formal	OPEN fresh kernel and Comparator
+K04	4.2	Completion iff matrix/operator idempotence	Finite GF(2); not geometric realization	Standalone formal	OPEN exact imported proof
+K05	3.1	Least word ambiguities	Overall n=3, non-edgeless n=5	Lean witnesses plus finite enumeration	OPEN classify proof vs computation
+K06	4.3	Presented/Completion equivalence	n≤5 only; n≥6 open	Exact finite computation	OPEN no general promotion
+K07	6.1	Finite extremal sharpness	Finite spherical model	Prior formal	OPEN fresh rebuild
+K08	6.2	All-q regular extremal realization	Regular C1 projection; no Lean term yet	Mathematical proof	OPEN formal geometric term and independent proof
+K09	6.3-6.4	Regular fibre and ordered-visit transport	General reindexing/formal geometry remaining	Mathematical plus small formal	OPEN exact statement and proof
+K10	7	All-n signed Goeritz identity	Scalar Kij definition required	Mathematical proof	OPEN all-n Lean
+K11	7.2-7.3	2x2 Goeritz identity and sign controls	2x2 only	Standalone formal	OPEN clean imported replay
+K12	8	Geometric R3 correspondence/cubic example	Local nondegenerate classes; not arbitrary disks or global closure	Mathematical plus finite controls	OPEN scoped formal proof
+K13	9	Marked geometric Wirtinger and presentation	Regular compatible lifts; prior 199-module receipt	Historical formal plus standalone client	OPEN clean source rebuild and comparator
+K14	10	Zero-site custom profile constant one	No standard Alexander identification	Mathematical deduction	OPEN original-module proof
+K15	10.2-10.4	Cyclic cover and standard Alexander module	Standard H1/Fitting identification open	Finite controls and historical formal	OPEN no unproved promotion
+K16	11	Mirror/reversal Jones ties and sign branches	Ties not isotopy; unresolved inverse/deck branch	Finite computation and small formal	OPEN model-specific check/misses
+K17	12	34-face mesh, ruler, transport and windows	Finite/conditional; no general physical inference	Exact finite computation	OPEN actual figure and replay evidence
+K18	15	New marked boundary and load test	Explicit Collatz braid/link encoding only; not an integer-knot equivalence	New supplementary test; not in frozen draft	OPEN exact separate proof and geometry application

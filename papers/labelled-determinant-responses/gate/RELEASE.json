@@ -1,0 +1,18 @@
+{
+  "state": "OPEN",
+  "note": "Bookkeeping gate only; cannot certify theorem correctness. All required evidence must be independently reviewed.",
+  "required": [
+    {"id": "owner_source_claim_ledger", "status": "OPEN", "receipt": null},
+    {"id": "mathlib_current_API_and_generality_audit", "status": "OPEN", "receipt": null},
+    {"id": "separate_frozen_Challenge_and_Solution", "status": "OPEN", "receipt": null},
+    {"id": "exact_toolchain_manifest_and_clean_kernel_replay", "status": "OPEN", "receipt": null},
+    {"id": "actual_comparator_json_and_formalization_yaml", "status": "OPEN", "receipt": null},
+    {"id": "independent_local_comparator_execution", "status": "OPEN", "receipt": null},
+    {"id": "axiom_and_false_control_audit", "status": "OPEN", "receipt": null},
+    {"id": "independent_mathematical_geometry_review", "status": "OPEN", "receipt": null},
+    {"id": "replay_and_figure_provenance", "status": "OPEN", "receipt": null},
+    {"id": "full_final_diff_semantic_audit_and_scope", "status": "OPEN", "receipt": null},
+    {"id": "final_PDF_visual_and_source_equality", "status": "OPEN", "receipt": null},
+    {"id": "owner_final_release_approval", "status": "OPEN", "receipt": null}
+  ]
+}
