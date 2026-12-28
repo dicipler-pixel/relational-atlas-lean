@@ -1,0 +1,800 @@
+{
+ "AttackAtlas": [
+  "WSky",
+  "AttackThree"
+ ],
+ "AttackGlue": [
+  "Knot.Classical"
+ ],
+ "AttackGuard": [
+  "AttackSlot"
+ ],
+ "AttackHigh": [
+  "AttackGuard"
+ ],
+ "AttackOffset": [
+  "CrossSectors"
+ ],
+ "AttackPair": [
+  "WField"
+ ],
+ "AttackPass": [
+  "WBottom",
+  "CrossArc"
+ ],
+ "AttackRadius": [
+  "AttackStems",
+  "Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps"
+ ],
+ "AttackSlot": [
+  "AttackTrace"
+ ],
+ "AttackStems": [
+  "Move.CComplement",
+  "Meridian",
+  "Mathlib.Tactic.Group"
+ ],
+ "AttackThree": [
+  "Move.CWir",
+  "Knot.World"
+ ],
+ "AttackTiny": [
+  "WField",
+  "WBottom"
+ ],
+ "AttackTrace": [
+  "AttackRadius",
+  "GenRoof"
+ ],
+ "AttackVertical": [
+  "WSpec"
+ ],
+ "AttackWitness": [
+  "AttackStems",
+  "AttackThree"
+ ],
+ "BuiltOrder": [
+  "Construct",
+  "Move.CCoverOrder"
+ ],
+ "Construct": [
+  "Travel",
+  "Meridian",
+  "ReadRatio",
+  "Move.CComplement"
+ ],
+ "Contrast": [
+  "Knot.Conway",
+  "Mathlib.Tactic.Linarith",
+  "Mathlib.Tactic.NormNum",
+  "Mathlib.Data.Rat.Cast.Order"
+ ],
+ "CrossArc": [
+  "CrossRails"
+ ],
+ "CrossChart": [
+  "CrossLanes"
+ ],
+ "CrossFerry": [
+  "CrossRails"
+ ],
+ "CrossLanes": [
+  "Meridian",
+  "Travel"
+ ],
+ "CrossLaw": [
+  "CrossSectors",
+  "Move.CWir"
+ ],
+ "CrossNames": [
+  "CrossNamesOpen"
+ ],
+ "CrossNamesOpen": [
+  "CrossNamesRank",
+  "WSpec"
+ ],
+ "CrossNamesRank": [
+  "CrossPresentation"
+ ],
+ "CrossPresentation": [
+  "CrossSlot",
+  "AttackGlue"
+ ],
+ "CrossRails": [
+  "CrossShrink"
+ ],
+ "CrossReject": [
+  "CrossPresentation",
+  "GenElements"
+ ],
+ "CrossSectors": [
+  "CrossChart"
+ ],
+ "CrossShrink": [
+  "CrossLaw"
+ ],
+ "CrossSlot": [
+  "CrossFerry",
+  "CrossArc",
+  "AttackOffset"
+ ],
+ "CrossSolo": [
+  "WSpec"
+ ],
+ "Escape": [
+  "Knot.ContinuousRay",
+  "Mathlib.Topology.GDelta.Basic",
+  "Mathlib.Analysis.Normed.Module.Convex",
+  "Mathlib.Topology.Algebra.Module.LocallyConvex"
+ ],
+ "Exterior": [
+  "Escape",
+  "LocalBalls",
+  "SharpContrast",
+  "Knot.Classical"
+ ],
+ "GenAlong": [
+  "GenDetour",
+  "Mathlib.Topology.Connected.Clopen"
+ ],
+ "GenAway": [
+  "GenAlong"
+ ],
+ "GenBottom": [
+  "GenLink"
+ ],
+ "GenChart": [
+  "GenSolo",
+  "AttackSlot",
+  "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv"
+ ],
+ "GenDetour": [
+  "GenRoof"
+ ],
+ "GenElements": [
+  "GenBottom",
+  "WBottom"
+ ],
+ "GenLink": [
+  "GenChart"
+ ],
+ "GenRange": [
+  "GenElements",
+  "CrossPresentation"
+ ],
+ "GenRelay": [
+  "Travel",
+  "Mathlib.Topology.Connected.Clopen"
+ ],
+ "GenRoof": [
+  "GenWall"
+ ],
+ "GenSide": [
+  "GenSideD"
+ ],
+ "GenSideA": [
+  "GenChart",
+  "WSpec"
+ ],
+ "GenSideB": [
+  "GenSideA"
+ ],
+ "GenSideC": [
+  "GenSideB"
+ ],
+ "GenSideD": [
+  "GenSideC"
+ ],
+ "GenSolo": [
+  "GenAway"
+ ],
+ "GenSurjective": [
+  "GenRange",
+  "AttackPass"
+ ],
+ "GenWall": [
+  "GenRelay",
+  "Construct",
+  "Mathlib.Analysis.Convex.PathConnected"
+ ],
+ "GenZero": [
+  "GenZeroBase",
+  "WZeroMap"
+ ],
+ "GenZeroBase": [
+  "GenSurjective"
+ ],
+ "Knot.Arcs": [
+  "Knot.Conway",
+  "Knot.PlaneBase"
+ ],
+ "Knot.Arithmetic": [
+  "Knot.Family",
+  "Knot.Readings",
+  "Knot.Bracket"
+ ],
+ "Knot.AxisAtlas": [
+  "Knot.AxisCut",
+  "Knot.ContinuousAtlas"
+ ],
+ "Knot.AxisCut": [
+  "Knot.ContinuousCut"
+ ],
+ "Knot.AxisIsolation": [
+  "Knot.AxisSecant",
+  "Knot.NearCross",
+  "Mathlib.Algebra.Ring.Periodic"
+ ],
+ "Knot.AxisMarker": [
+  "Knot.AxisAtlas",
+  "Knot.ContinuousRay"
+ ],
+ "Knot.AxisRegular": [
+  "Knot.AxisSolo",
+  "Mathlib.Analysis.Calculus.Deriv.Slope",
+  "Mathlib.Analysis.Calculus.Deriv.Add",
+  "Mathlib.Analysis.Calculus.Deriv.Mul"
+ ],
+ "Knot.AxisSecant": [
+  "Knot.AxisStrict",
+  "Knot.ContinuousRay"
+ ],
+ "Knot.AxisSolo": [
+  "Knot.AxisAtlas",
+  "Knot.Projection"
+ ],
+ "Knot.AxisStrict": [
+  "Knot.AxisRegular",
+  "Mathlib.Analysis.Calculus.Deriv.Comp"
+ ],
+ "Knot.Binet": [
+  "Knot.Count",
+  "Knot.Cut",
+  "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+ ],
+ "Knot.Bracket": [
+  "Knot.Pairs",
+  "Mathlib.Data.Fintype.Pi",
+  "Mathlib.Data.Fintype.Prod"
+ ],
+ "Knot.Classical": [
+  "Knot.RegularDrawing",
+  "Knot.SpaceCurve",
+  "Knot.ColorBridge",
+  "Knot.IndexRoot",
+  "Knot.WirDerivative",
+  "Knot.Turns"
+ ],
+ "Knot.ColorBridge": [
+  "Knot.Orthogonal",
+  "Knot.Index",
+  "Knot.Wir"
+ ],
+ "Knot.Components": [
+  "Knot.Count"
+ ],
+ "Knot.ContinuousAtlas": [
+  "Knot.ContinuousTrace",
+  "Knot.ContinuousCut"
+ ],
+ "Knot.ContinuousContact": [
+  "Knot.ContinuousRay"
+ ],
+ "Knot.ContinuousCorridor": [
+  "Knot.ContinuousContact"
+ ],
+ "Knot.ContinuousCut": [
+  "Knot.ContinuousIndex"
+ ],
+ "Knot.ContinuousDehn": [
+  "Knot.DehnColor",
+  "Knot.Index"
+ ],
+ "Knot.ContinuousDrawing": [
+  "Knot.ContinuousAtlas",
+  "Knot.World"
+ ],
+ "Knot.ContinuousIndex": [
+  "Knot.ContinuousWinding"
+ ],
+ "Knot.ContinuousRay": [
+  "Knot.Corridor",
+  "Knot.AxisCut"
+ ],
+ "Knot.ContinuousTrace": [
+  "Knot.ContinuousIndex"
+ ],
+ "Knot.ContinuousWinding": [
+  "Knot.Drawing",
+  "Mathlib.Topology.Algebra.Ring.Real",
+  "Mathlib.Topology.Order.Real",
+  "Mathlib.Topology.Order.IntermediateValue",
+  "Mathlib.Tactic.Linarith"
+ ],
+ "Knot.Conway": [
+  "Knot.Bracket",
+  "Mathlib.Algebra.BigOperators.Ring.Finset",
+  "Mathlib.Tactic.Ring"
+ ],
+ "Knot.Corridor": [
+  "Knot.ContinuousAtlas"
+ ],
+ "Knot.Count": [
+  "Mathlib.Algebra.Field.ZMod",
+  "Mathlib.LinearAlgebra.Dimension.DivisionRing",
+  "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+  "Mathlib.LinearAlgebra.Dimension.RankNullity",
+  "Mathlib.Data.ZMod.Basic",
+  "Mathlib.Data.Fintype.Pi",
+  "Mathlib.Tactic.Ring"
+ ],
+ "Knot.CrossingSector": [
+  "Knot.NearCross",
+  "Knot.ContinuousContact"
+ ],
+ "Knot.Cut": [
+  "Mathlib.Data.ZMod.Basic",
+  "Mathlib.Algebra.BigOperators.Ring.Finset",
+  "Mathlib.Tactic.Ring"
+ ],
+ "Knot.Decoder": [
+  "Knot.Conway",
+  "Mathlib.Data.Nat.Sqrt",
+  "Mathlib.Data.Finset.Lattice.Fold"
+ ],
+ "Knot.Dehn": [
+  "Knot.FoxColor"
+ ],
+ "Knot.DehnColor": [
+  "Knot.Dehn"
+ ],
+ "Knot.Drawing": [
+  "Knot.TreeLaw",
+  "Knot.FaceSplit",
+  "Knot.PlaneGram",
+  "Knot.PlaneLoop",
+  "Knot.Overpass",
+  "Knot.Realize",
+  "Knot.Reverse"
+ ],
+ "Knot.Evaluation": [
+  "Knot.Phase",
+  "Knot.States",
+  "Knot.Arithmetic"
+ ],
+ "Knot.FaceSplit": [
+  "Knot.Split",
+  "Knot.Regions"
+ ],
+ "Knot.Family": [
+  "Knot.Cut"
+ ],
+ "Knot.FamilyConway": [
+  "Knot.Arithmetic",
+  "Knot.Conway",
+  "Knot.Family",
+  "Knot.Readings"
+ ],
+ "Knot.FoxColor": [
+  "Knot.Drawing"
+ ],
+ "Knot.GapPaths": [
+  "Knot.AxisIsolation",
+  "Knot.ContinuousCorridor",
+  "Knot.Seam",
+  "Knot.CrossingSector"
+ ],
+ "Knot.Goeritz": [
+  "Knot.Incidence"
+ ],
+ "Knot.Heights": [
+  "Knot.ContinuousIndex"
+ ],
+ "Knot.HeightsPeriodic": [
+  "Knot.Heights",
+  "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+  "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+ ],
+ "Knot.Incidence": [
+  "Knot.Binet",
+  "Knot.Trees"
+ ],
+ "Knot.Index": [
+  "Mathlib.Algebra.Field.ZMod",
+  "Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient",
+  "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+  "Mathlib.Data.Nat.Prime.Infinite"
+ ],
+ "Knot.IndexInc": [
+  "Knot.Dehn",
+  "Mathlib.GroupTheory.Index"
+ ],
+ "Knot.IndexRoot": [
+  "Knot.Drawing"
+ ],
+ "Knot.Main": [
+  "Knot.Components",
+  "Knot.Universal",
+  "Knot.Sharp",
+  "Knot.Evaluation",
+  "Knot.FamilyConway",
+  "Knot.Decoder"
+ ],
+ "Knot.NearCross": [
+  "Knot.ContinuousRay"
+ ],
+ "Knot.Normalize": [
+  "Knot.Conway",
+  "Knot.Cut"
+ ],
+ "Knot.OffRoot": [
+  "Knot.Universal"
+ ],
+ "Knot.Orthogonal": [
+  "Knot.DehnColor",
+  "Knot.IndexInc"
+ ],
+ "Knot.Overpass": [
+  "Knot.Split",
+  "Knot.Trees"
+ ],
+ "Knot.Pairs": [
+  "Mathlib.Data.ZMod.Basic",
+  "Mathlib.Data.Fintype.Basic",
+  "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+  "Mathlib.Tactic.Abel"
+ ],
+ "Knot.Phase": [
+  "Knot.Response",
+  "Knot.Family",
+  "Mathlib.Data.Fintype.Sum"
+ ],
+ "Knot.Plane": [
+  "Knot.PlaneBase"
+ ],
+ "Knot.PlaneBase": [
+  "Knot.Response"
+ ],
+ "Knot.PlaneBasis": [
+  "Knot.Plane",
+  "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+ ],
+ "Knot.PlaneBracket": [
+  "Knot.Plane",
+  "Knot.Trees"
+ ],
+ "Knot.PlaneGram": [
+  "Knot.PlaneIncidence",
+  "Knot.Goeritz"
+ ],
+ "Knot.PlaneIncidence": [
+  "Knot.Plane",
+  "Knot.Arcs",
+  "Knot.Incidence"
+ ],
+ "Knot.PlaneLoop": [
+  "Knot.PlaneIncidence"
+ ],
+ "Knot.Projection": [
+  "Knot.ContinuousTrace"
+ ],
+ "Knot.ProjectionLift": [
+  "Knot.Projection",
+  "Knot.HeightsPeriodic"
+ ],
+ "Knot.Protocol": [
+  "Knot.Main",
+  "Knot.Select",
+  "Knot.Short",
+  "Knot.OffRoot"
+ ],
+ "Knot.Rank": [
+  "Knot.Trees",
+  "Mathlib.LinearAlgebra.Matrix.SchurComplement"
+ ],
+ "Knot.Readings": [
+  "Knot.Cut",
+  "Knot.Pairs"
+ ],
+ "Knot.Realize": [
+  "Knot.Regions",
+  "Knot.Plane"
+ ],
+ "Knot.Regions": [
+  "Knot.RegionsBase"
+ ],
+ "Knot.RegionsBase": [
+  "Knot.Arcs"
+ ],
+ "Knot.RegularDrawing": [
+  "Knot.GapPaths",
+  "Knot.AxisMarker",
+  "Knot.ContinuousDrawing"
+ ],
+ "Knot.Response": [
+  "Knot.Count",
+  "Knot.Readings",
+  "Knot.Bracket"
+ ],
+ "Knot.Reverse": [
+  "Knot.Plane"
+ ],
+ "Knot.RotationCount": [
+  "Knot.FaceSplit",
+  "Knot.Realize",
+  "Knot.Reverse",
+  "Knot.Components"
+ ],
+ "Knot.Seam": [
+  "Knot.SeamShift",
+  "Knot.ContinuousContact"
+ ],
+ "Knot.SeamShift": [
+  "Knot.ContinuousRay",
+  "Mathlib.Algebra.Ring.Periodic"
+ ],
+ "Knot.Select": [
+  "Knot.Count"
+ ],
+ "Knot.Sharp": [
+  "Knot.Response",
+  "Knot.Family"
+ ],
+ "Knot.Short": [
+  "Knot.Response"
+ ],
+ "Knot.SpaceCurve": [
+  "Knot.ProjectionLift",
+  "Mathlib.Topology.Instances.AddCircle.Real"
+ ],
+ "Knot.Split": [
+  "Knot.RegionsBase",
+  "Knot.Plane"
+ ],
+ "Knot.States": [
+  "Knot.Family",
+  "Knot.Bracket"
+ ],
+ "Knot.TotalTable": [
+  "Knot.Classical"
+ ],
+ "Knot.Transfer": [
+  "Knot.PlaneBracket",
+  "Knot.Rank",
+  "Knot.Binet"
+ ],
+ "Knot.TreeLaw": [
+  "Knot.Transfer",
+  "Knot.Normalize",
+  "Knot.PlaneBasis",
+  "Knot.Evaluation"
+ ],
+ "Knot.Trees": [
+  "Knot.Response"
+ ],
+ "Knot.Turns": [
+  "Knot.World"
+ ],
+ "Knot.Universal": [
+  "Knot.Response"
+ ],
+ "Knot.Wir": [
+  "Knot.WirRows",
+  "Knot.WirMatrix"
+ ],
+ "Knot.WirArcs": [
+  "Knot.FoxColor"
+ ],
+ "Knot.WirDerivative": [
+  "Knot.Wir",
+  "Mathlib.Algebra.Polynomial.Laurent",
+  "Mathlib.GroupTheory.FreeGroup.Basic"
+ ],
+ "Knot.WirMatrix": [
+  "Knot.WirArcs",
+  "Mathlib.Algebra.Polynomial.Eval.Defs"
+ ],
+ "Knot.WirRows": [
+  "Knot.WirArcs"
+ ],
+ "Knot.World": [
+  "Knot.Drawing",
+  "Knot.Protocol",
+  "Knot.RotationCount",
+  "Knot.WrongTree"
+ ],
+ "Knot.WrongTree": [
+  "Knot.FaceSplit",
+  "Knot.Realize",
+  "Knot.Reverse"
+ ],
+ "LocalBalls": [
+  "Mathlib.Topology.Homotopy.Path",
+  "Mathlib.Analysis.Normed.Module.Convex"
+ ],
+ "LocalCover": [
+  "Mathlib.Topology.Covering.Quotient",
+  "Mathlib.Topology.Connected.LocallyPathConnected"
+ ],
+ "Meridian": [
+  "Exterior",
+  "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+ ],
+ "Move.CAffine": [
+  "Move.CKernel"
+ ],
+ "Move.CCharacters": [
+  "Move.CWir"
+ ],
+ "Move.CComplement": [
+  "Move.CHomeo",
+  "Knot.Classical"
+ ],
+ "Move.CCover": [
+  "Move.CComplement",
+  "Mathlib.Topology.Homotopy.Lifting"
+ ],
+ "Move.CCoverOrder": [
+  "Move.CDeck",
+  "Move.Intrinsic"
+ ],
+ "Move.CDeck": [
+  "Move.CCover"
+ ],
+ "Move.CDerived": [
+  "Move.CCharacters"
+ ],
+ "Move.CHomeo": [
+  "Move.COrient",
+  "Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup"
+ ],
+ "Move.CKernel": [
+  "Mathlib.GroupTheory.Abelianization.Defs",
+  "Mathlib.GroupTheory.PresentedGroup",
+  "Knot.WirDerivative"
+ ],
+ "Move.CNatural": [
+  "Move.CDerived"
+ ],
+ "Move.COrient": [
+  "Move.CNatural"
+ ],
+ "Move.CWir": [
+  "Move.CAffine"
+ ],
+ "Move.FBijection": [
+  "Move.FMoves"
+ ],
+ "Move.FFrame": [
+  "Knot.WirArcs"
+ ],
+ "Move.FMoves": [
+  "Move.FPanel"
+ ],
+ "Move.FPanel": [
+  "Move.FFrame"
+ ],
+ "Move.FRebase": [
+  "Move.FBijection"
+ ],
+ "Move.Intrinsic": [
+  "Move.Reciprocal",
+  "Move.CComplement"
+ ],
+ "Move.Invariance": [
+  "Move.Matrices",
+  "Move.FRebase",
+  "Knot.TotalTable"
+ ],
+ "Move.Matrices": [
+  "Move.Weighted",
+  "Move.Order",
+  "Move.CCharacters"
+ ],
+ "Move.Numbering": [
+  "Knot.ContinuousDehn",
+  "Knot.ColorBridge"
+ ],
+ "Move.Order": [
+  "Move.Recovery"
+ ],
+ "Move.Reciprocal": [
+  "Move.Invariance",
+  "Mathlib.Algebra.Polynomial.Reverse"
+ ],
+ "Move.Recovery": [
+  "Knot.Index",
+  "Knot.WirMatrix"
+ ],
+ "Move.Weighted": [
+  "Move.Numbering",
+  "Move.FFrame"
+ ],
+ "ReadRatio": [
+  "SharpContrast",
+  "Mathlib.Algebra.Ring.Rat",
+  "Mathlib.Tactic.FieldSimp"
+ ],
+ "RecordSolution": [
+  "Knot.World",
+  "Knot.ColorBridge"
+ ],
+ "SharpContrast": [
+  "RecordSolution",
+  "Contrast"
+ ],
+ "Travel": [
+  "LocalCover",
+  "LocalBalls",
+  "Mathlib.Topology.Subpath",
+  "Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup"
+ ],
+ "WAtlas": [
+  "Mathlib.Topology.Homotopy.Lifting",
+  "Mathlib.Tactic.Group"
+ ],
+ "WBand": [
+  "WHom"
+ ],
+ "WBottom": [
+  "WBand"
+ ],
+ "WDense": [
+  "WAtlas"
+ ],
+ "WExact": [
+  "WRead",
+  "GenSide",
+  "CrossNames",
+  "AttackVertical"
+ ],
+ "WField": [
+  "WSpec",
+  "WSky"
+ ],
+ "WHom": [
+  "AttackSlot"
+ ],
+ "WKernel": [
+  "WExact",
+  "BuiltOrder",
+  "GenZero"
+ ],
+ "WMarked": [
+  "WKernel"
+ ],
+ "WPair": [
+  "AttackPair"
+ ],
+ "WRead": [
+  "WPair",
+  "GenSurjective",
+  "CrossSolo",
+  "AttackTiny"
+ ],
+ "WSky": [
+  "WWord",
+  "WDense",
+  "GenRoof"
+ ],
+ "WSpec": [
+  "CrossPresentation",
+  "AttackGuard"
+ ],
+ "WWord": [
+  "WAtlas"
+ ],
+ "WZero": [
+  "WExact"
+ ],
+ "WZeroMap": [
+  "WZero"
+ ],
+ "WirtingerCheck": [
+  "WMarked",
+  "AttackAtlas",
+  "AttackWitness",
+  "CrossReject",
+  "AttackHigh"
+ ]
+}
