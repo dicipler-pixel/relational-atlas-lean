@@ -1,0 +1,111 @@
+{
+  "status": "Working evidence, no release or registry acceptance",
+  "date": "2026-12-28",
+  "source": {
+    "frozen": "3b7a86cb4e9aa7d0308a61e66f67e57c1017f882",
+    "manuscript": "e78e20b9885ae0a5699bbd849d7dfff03df8f3ac7ac7c16d05190e0f75182306",
+    "full_archive": "cb8ee45a420a29b7e81294bac264ffa3a7a49bce8cae0683185fa2402fa67436",
+    "archive_members": 637,
+    "checked_manifest_members": 636,
+    "native_archive": "e66df23c366ddd2ae750a2e829f055c841f358c7bc76d685ae1e35d93897c7a1",
+    "geometry": "db2a3d41ac8d7274bf97f5f0b926f8afb91f707f"
+  },
+  "checks": [
+    {
+      "checker": "Frozen snapshot script",
+      "command": "python3 ../../gate/check_gate.py --snapshot",
+      "exit": 0,
+      "scope": "Six immutable manuscript, PDF and figure digests"
+    },
+    {
+      "checker": "Frozen release script",
+      "command": "python3 ../../gate/check_gate.py --release",
+      "exit": 2,
+      "scope": "BLOCKED. All twelve frozen release receipt slots remain open."
+    },
+    {
+      "checker": "Lean 4.35.0 kernel over external imports",
+      "command": "lean -j2 ../src/ProjectCheck.lean",
+      "exit": 0,
+      "scope": "199 native modules, 3399 declarations, 57 external roots",
+      "kernel_sha256": "33602f74e8fdbbbcb484fd0e732df9a413e6369c5f3d0186b5db35955b010a96",
+      "axiom_reports": 35,
+      "axiom_output": "4e1cc9273e82553880abf5ab0211ae381da23577fe753e5d52ddf72c4b7c5b56"
+    },
+    {
+      "checker": "Clean source driver and Lean 4.35.0 kernel",
+      "command": "JOBS=2 python3 -B replay.py <new-output-directory>",
+      "exit": 0,
+      "scope": "Pinned dependencies in LEAN_PATH. Fresh 199 native + 29 extensions. Per-file exits in build.tsv.",
+      "receipt": "efb2cfff9d9e689d67d41ae3a9004c55d0461f8404db4ff67b8b765775470784",
+      "build": "82b73db6398fdb48e482d14ca8a9e22dc78bf52fe0b74565f60a05beb285db78",
+      "kernel_output": [
+        "external roots 72, project modules 228, constants 3883",
+        "PASS all project declarations replayed",
+        "Clean combined replay passed 228"
+      ]
+    },
+    {
+      "checker": "Lean.collectAxioms over every project constant",
+      "command": "lean -j1 FullInspect.lean",
+      "exit": 0,
+      "scope": "Prepend imports from modules.txt to audit/Inspect.lean, then pipe the result to audit/inventory.py. Includes generated declarations. The two check-only modules have no declarations.",
+      "declarations": 3883,
+      "theorem_kind_including_generated": 2598,
+      "modules_with_declarations": 226,
+      "output": "e8917e6c4ff2ae53513a9a06b97c6be2a7de22894d71db70ef680683ecb84291",
+      "allowed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "checker": "Stock Comparator, isolated guest and two kernels",
+      "command": "lake comparator --challenge-from-export Challenge.jsonl --solution-from-export Solution.jsonl",
+      "exit": 0,
+      "scope": "Five finite targets only. See palomar/verification.json.",
+      "receipt": "d20d9bc0fb08978d984e6e109bce881331f1395722a8bf4cf39dfbe861104c1a"
+    },
+    {
+      "checker": "Host Comparator statement precheck",
+      "command": "lake comparator --challenge-from-export <altered-2-to-1> --solution-from-export Solution.jsonl",
+      "exit": 1,
+      "scope": "Expected negative. error: Const does not match between challenge and target 'Knot.Short.agree'",
+      "altered_source": "44f72eb598f11630d45d207eae03c7644c64ea6f337457c395f1d31d838f9d48",
+      "altered_export": "7c6e25a9ed4ca3820ab253fc5a864b97568a942e5b1eaef88b54d0d717ad326d",
+      "receipt": "1a94759e05334aa9fdcd7c8a2137f9819bd6cd3ae5020403697d7af717d6775b"
+    },
+    {
+      "checker": "Proof-lane integration check",
+      "command": "python3 -B regular_check.py",
+      "exit": 0,
+      "scope": "Companion geometry script at the indicated commit. Finite tent, signs, cubic, transfers and closure masks.",
+      "source_hash": "c5a963b7a9029133b05bac608ab05f011002227fc0b6810a6cd2f7a2503de473",
+      "output": "e66dbcde576588fdae6dfed6c6a2463cda1093184fe72a09680022934cc36fca"
+    },
+    {
+      "checker": "C++17 direct labelled search and orbit checker",
+      "command": "Presented 8 then G7Audit exceptions.csv",
+      "exit": 0,
+      "scope": "25,110 discrepancies independently exhausted. See controls/README.md for output redirects.",
+      "labels": "ce7948eb5a1d569b97763a01d4f75b091ff02428f775a2f392f0de306c9673d0",
+      "orbits": "620c5bc08f4402109c51c5564e325899d1aa39405985eda212471415fa56c882"
+    },
+    {
+      "checker": "Proof and integration reviewers",
+      "command": "python3 Octahedron.py, Expansion.py, check_plait.py and check_laurent.py",
+      "exit": 0,
+      "scope": "See controls/README.md for exact commands, individual results and SHA256SUMS for hashes."
+    },
+    {
+      "checker": "Pandoc/Tectonic, PyMuPDF, Pillow and visual inspection",
+      "command": "See README.md manuscript build",
+      "exit": 0,
+      "scope": "29 pages and five figures. Preserved text and table of contents, no text outside checked bounds.",
+      "markdown": "cef2060ccc11af8215265b3c98fa2c01ca2172573570d8769d66147eba024b81",
+      "pdf": "e9c5c463ae0d7e56600ea2788868ebdd564870ea43f77facdd1d1be2976ce17d",
+      "before_indexing": "6950c8e101124216bd6c40fc5a7dcba392c99f6cffcd728a388bd8ba5aab1feb"
+    }
+  ]
+}

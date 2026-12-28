@@ -1,0 +1,23 @@
+repo	query	paths_first_four
+leanprover-community/mathlib4	ClassicalProjection	no matches
+leanprover-community/mathlib4	interlacement	no matches
+leanprover-community/mathlib4	regular_sharpness	no matches
+leanprover-community/mathlib4	StrictMono.apply_eq	Mathlib/Order/BoundedOrder/Monotone.lean, Mathlib/Order/Preorder/Finite.lean, Mathlib/Analysis/LocallyConvex/Basic.lean
+leanprover-community/mathlib4	HasDerivWithinAt.union	Mathlib/Analysis/Calculus/Deriv/Basic.lean
+leanprover-community/mathlib4	Real.cos_eq_zero_iff	no matches
+leanprover-community/mathlib4	Real.cos_injOn	no matches
+leanprover-community/mathlib4	orderIsoOfFin	Mathlib/Data/Finset/Sort.lean, Mathlib/Data/Fintype/Sort.lean, Mathlib/Order/Hom/PowersetCard.lean, Mathlib/Data/Fin/Tuple/Sort.lean
+leanprover-community/mathlib4	LaurentPolynomial	Mathlib/Algebra/Polynomial/Laurent/Roots.lean, Mathlib/RingTheory/Coalgebra/MonoidAlgebra.lean, Mathlib/RingTheory/HopfAlgebra/MonoidAlgebra.lean, Mathlib/Algebra/Polynomial/Laurent.lean
+leanprover-community/mathlib4	TrivSqZeroExt	Mathlib/Topology/Instances/TrivSqZeroExt.lean, Mathlib/Analysis/Normed/Algebra/TrivSqZeroExt.lean, Mathlib/Algebra/TrivSqZeroExt/Ideal.lean, Mathlib/Algebra/TrivSqZeroExt/Basic.lean
+leanprover-community/mathlib4	IsPresentationCore	Mathlib/Algebra/Module/Presentation/Free.lean, Mathlib/Algebra/Module/Presentation/Tensor.lean, Mathlib/Algebra/Module/Presentation/Basic.lean, Mathlib/Algebra/Module/Presentation/Cokernel.lean
+leanprover-community/mathlib4	EqvGen.mono	Mathlib/Logic/Relation.lean, Mathlib/CategoryTheory/Limits/Types/Coequalizers.lean, Mathlib/Topology/Gluing.lean, Mathlib/CategoryTheory/Limits/Types/Filtered.lean
+leanprover-community/mathlib4	goeritz	no matches
+leanprover-community/mathlib4	WIRTINGER	no matches
+leanprover-community/mathlib4	meridian knot	no matches
+leanprover-community/mathlib4	FittingIdeal	no matches
+TauCetiProject/TauCeti	ClassicalProjection	no matches
+TauCetiProject/TauCeti	interlacement	no matches
+TauCetiProject/TauCeti	LaurentPolynomial	TauCeti/RingTheory/Etale/LaurentPolynomial.lean, TauCeti/RingTheory/Valuation/LaurentPolynomial.lean, TauCeti/Algebra/Category/ModuleCat/LaurentPolynomial.lean, TauCeti/Algebra/Category/CommAlgCat/LaurentPolynomial.lean
+TauCetiProject/TauCeti	knots	TauCeti/KnotTheory/Mirror.lean, TauCeti/KnotTheory/TorusKnot.lean, TauCeti/KnotTheory/Grid/Move/Tau.lean, TauCeti/KnotTheory/Grid/TorusLink/Tau.lean
+TauCetiProject/TauCeti	Wirtinger	TauCeti/Geometry/Symplectic/Wirtinger.lean, TauCeti/Analysis/Complex/Pompeiu/Holder/Wirtinger.lean, TauCeti/MeasureTheory/Integral/IntervalIntegral/Wirtinger.lean, TauCeti/Examples/Geometry/Symplectic/JHolomorphic/Wirtinger.lean
+TauCetiProject/TauCeti	Goeritz	no matches

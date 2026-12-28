@@ -1,0 +1,19 @@
+id	result	basis	remaining_scope
+K01	PASS	palomar/verification.json • Knot.Bracket.reconstruct	Represented responses, same labels, no knot classification
+K02	PASS	palomar/verification.json • Knot.Protocol.short_fibre	Presented reference with separate Completion, truncated subtraction
+K03	PASS	palomar/verification.json • optimal_selection and minimum	One fixed list works within each fibre across starts, no efficient algorithm asserted
+K04	PASS	extensions/Completion.lean • completion_iff_matrix_idempotent	Algebraic idempotence only
+K05	PASS witnesses / historical minimality	extensions/Words.lean • §§3.1 and 14	No Lean minimality theorem
+K06	FAIL universal implication / PASS mathematical counterexample	§§4.3–4.5 • extensions/Octahedron.lean • controls/G7Audit.csv	Lean proves noncompletion. Ordinary proof of presentation and corrected count. First failure at six by computation.
+K07	PASS	palomar/verification.json • exact_sharpness and native/lean/Knot/World.lean • Drawing.sharp	Comparator checks the finite algebra. Spherical theorem separately replayed.
+K08	PASS	extensions/RegularSharp.lean • Extremal.regular_sharpness	Uniform construction for every m and q=m+1. Older lens construction is separate.
+K09	PASS specified family and same-label statements	extensions/PlaitOrder.lean, Pair2Transport.lean, SameWord.lean, Mirror.lean	General transport library for arbitrary label types remains open
+K10	PASS mathematical / OPEN Lean	§7.1	All-size real identity requires invertibility, congruences require integrality
+K11	PASS	extensions/Goeritz.lean	Two-by-two theorem and concrete even ambiguity
+K12	PASS scoped / FAIL unrestricted transfer	§8 and ../geometry/regular.tex • controls in companion lane and extensions/Cubic.lean	Three simple crosscuts and matched exterior. General singular and global Lean theorem open.
+K13	PASS	native/lean/WExact.lean, WKernel.lean, WMarked.lean, GenZero.lean • extensions/MarkedChoice.lean	Regular lifts, one common path. No relator minimality.
+K14	PASS	extensions/ZeroProfile.lean • empty_cover_profile	Empty-indexed ideal counterexample retained
+K15	PASS Laurent presentation / OPEN formal H1 and Fitting	extensions/GeometricLaurent.lean • geometric_laurent • G5Audit.lean	Abelianization of upstairs fundamental group with specified translation and all return paths
+K16	PASS companion finite classification / OPEN general branches	§11.2 and ../geometry/jones.tex	Isotopies supplied independently of the Jones test. Mirror branches and TTTF remain open.
+K17	PASS specified inherited and companion controls / OPEN broader	§12 and ../geometry/INTERFACE.md	No general variable-path result or physical validation
+K18	PASS companion scope only	../geometry/marked.tex and ../geometry/INTERFACE.md	Fixed observation protocol. No intrinsic history of an unmarked knot.
