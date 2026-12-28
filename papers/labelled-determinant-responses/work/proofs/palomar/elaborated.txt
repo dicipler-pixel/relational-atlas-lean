@@ -32,8 +32,48 @@ Knot.Protocol.exact_sharpness : ∀ (m : ℕ),
             Knot.Count.cost (Knot.Family.A (Fin (m + 1))) = m ∧
               ∀ (r : Knot.Site m) (x : Knot.Site m → Knot.Count.F),
                 Nat.card ↑(Knot.Protocol.fits r (Knot.Response.low (Knot.magnitude m) x)) = 2 ^ m
+@Knot.Drift.delta_le_one : ∀ {ι : Type} [inst : Fintype ι] (A : ι → ι → Knot.Count.F), Knot.Drift.delta A ≤ 1
+@Knot.Drift.low_iff : ∀ {ι : Type} [inst : Fintype ι] {A : ι → ι → Knot.Count.F} {D : (ι → Knot.Count.F) → ℕ}
+  [inst_1 : DecidableEq ι],
+  Knot.Response.Presented A D →
+    ∀ (u v : ι → Knot.Count.F),
+      Knot.Response.low D u = Knot.Response.low D v ↔ Knot.Cut.Kernel A (u - v) ∧ Knot.Cut.cut A (u - v) = 0
+@Knot.Corrected.delta_le_cost : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : ι → ι → Knot.Count.F}
+  {D : (ι → Knot.Count.F) → ℕ}, Knot.Response.Presented A D → Knot.Drift.delta A ≤ Knot.Count.cost A
+@Knot.Corrected.short_count : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : ι → ι → Knot.Count.F}
+  {D : (ι → Knot.Count.F) → ℕ},
+  Knot.Response.Presented A D →
+    ∀ (r : ι) (x : ι → Knot.Count.F),
+      Nat.card ↑(Knot.Protocol.fits r (Knot.Response.low D x)) = 2 ^ (Knot.Count.cost A - Knot.Drift.delta A)
+@Knot.Corrected.optimal_selection : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : ι → ι → Knot.Count.F}
+  {D : (ι → Knot.Count.F) → ℕ},
+  Knot.Response.Presented A D →
+    ∀ (r : ι),
+      ∃ g,
+        ∀ (x : ι → Knot.Count.F),
+          Set.InjOn (fun t l => Knot.OffRoot.extra t (↑(g l)).1 (↑(g l)).2)
+            (Knot.Protocol.fits r (Knot.Response.low D x))
+@Knot.Corrected.minimum : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : ι → ι → Knot.Count.F}
+  {D : (ι → Knot.Count.F) → ℕ},
+  Knot.Response.Presented A D →
+    ∀ (r : ι) (x : ι → Knot.Count.F) (l : ℕ),
+      Nonempty (↑(Knot.Protocol.fits r (Knot.Response.low D x)) ↪ Fin l → Knot.Count.F) ↔
+        Knot.Count.cost A - Knot.Drift.delta A ≤ l
+Octahedron.counterexample : Knot.Response.Presented Octahedron.mat Octahedron.mag ∧
+  ¬∃ p, Knot.Cut.Completion Octahedron.mat p
+Octahedron.actual_fibre : Knot.Count.cost Octahedron.mat = 3 ∧
+  Knot.Drift.delta Octahedron.mat = 1 ∧
+    ∀ (r : Fin 6) (x : Fin 6 → Knot.Count.F), Nat.card ↑(Knot.Protocol.fits r (Knot.Response.low Octahedron.mag x)) = 4
 'Knot.Bracket.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Knot.Protocol.short_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Knot.Protocol.optimal_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Knot.Protocol.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Knot.Protocol.exact_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Drift.delta_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Drift.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Corrected.delta_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Corrected.short_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Corrected.optimal_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knot.Corrected.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedron.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Octahedron.actual_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]

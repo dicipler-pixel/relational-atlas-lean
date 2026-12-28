@@ -1,0 +1,30 @@
+pull_request	title
+https://github.com/leanprover-community/mathlib4/pull/46878	feat(CategoryTheory/Triangulated): fixing `Triangle.mk`
+https://github.com/leanprover-community/mathlib4/pull/43087	feat(RepresentationTheory): add Hecke/Basic.lean
+https://github.com/leanprover-community/mathlib4/pull/44679	feat(LinearAlgebra/FiniteDimensional/Lemmas): dimension counts 
+https://github.com/leanprover-community/mathlib4/pull/45214	feat(MeasureTheory): measurable hom from locally compact group is continuous
+https://github.com/leanprover-community/mathlib4/pull/31884	feat(RingTheory): definition of Gorenstein local ring
+https://github.com/leanprover-community/mathlib4/pull/34005	feat: inverse function theorem for manifolds (concrete version)
+https://github.com/leanprover-community/mathlib4/pull/25905	feat(RingTheory/Polynomial/SmallDegreeVieta): polynomial versions of results in Algebra.QuadraticDiscriminant
+https://github.com/TauCetiProject/TauCeti/pull/73816	feat: compute the quadric cone stabilizer order in characteristic two
+https://github.com/TauCetiProject/TauCeti/pull/72508	feat: subgroup centralizers and braided pointed equivalence
+https://github.com/TauCetiProject/TauCeti/pull/73652	feat: identify the unitary Siegel Levi and compute its Weyl action
+https://github.com/TauCetiProject/TauCeti/pull/70722	feat: compute the oriented oval integrals and inverse matrix of the Legendre curve
+https://github.com/TauCetiProject/TauCeti/pull/73146	feat: split marked plumbing forms and construct the positive double E8
+https://github.com/TauCetiProject/TauCeti/pull/72679	feat(Combinatorics/SimpleGraph): a Laplacian cospectral pair
+https://github.com/TauCetiProject/TauCeti/pull/71246	feat: identify the first trace radical in the discrete Jones tower
+https://github.com/TauCetiProject/TauCeti/pull/64460	feat(AssociationScheme): Lloyd's theorem for perfect sets
+https://github.com/TauCetiProject/TauCeti/pull/68751	feat: the six-vertex projective plane: combinatorial surface, not a sphere, H₁ = ℤ/2, H₂ = 0
+https://github.com/TauCetiProject/TauCeti/pull/69864	feat: prove short exactness of the Bockstein tower and its inverse limit
+https://github.com/TauCetiProject/TauCeti/pull/73986	feat: give an Euler tour and triangle decomposition of the octahedron
+https://github.com/TauCetiProject/TauCeti/pull/73523	feat: every simple triangulation has a 3-orientation
+https://github.com/TauCetiProject/TauCeti/pull/68798	feat: the Dehn–Sommerville equations for intervals and as linear relations
+https://github.com/TauCetiProject/TauCeti/pull/73562	feat: prove the isotropic Mihlin multiplier theorem on UMD spaces
+https://github.com/TauCetiProject/TauCeti/pull/73292	feat(Geometry/Manifold): lift homeomorphisms across boundary cuts
+https://github.com/TauCetiProject/TauCeti/pull/73591	feat: space-filling paths, and arcs have empty interior
+https://github.com/TauCetiProject/TauCeti/pull/72688	feat(Probability/StochasticOrder): the Karlin–Novikoff cut criterion
+https://github.com/TauCetiProject/TauCeti/pull/73200	feat: cut a periodic PL curve near a closed trace
+https://github.com/TauCetiProject/TauCeti/pull/71826	feat: a sign check on a two-form in characteristic three
+https://github.com/TauCetiProject/TauCeti/pull/73578	feat: cancel the two-edge commutator by double contraction
+https://github.com/TauCetiProject/TauCeti/pull/70683	feat: quadratic subfields of a quaternion algebra over a number field
+https://github.com/TauCetiProject/TauCeti/pull/73817	docs(QuadraticForm,IntegralLattice): correct attributions and scope of five docstrings

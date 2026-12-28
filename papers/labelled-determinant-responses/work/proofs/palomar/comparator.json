@@ -6,7 +6,15 @@
     "Knot.Protocol.short_fibre",
     "Knot.Protocol.optimal_selection",
     "Knot.Protocol.minimum",
-    "Knot.Protocol.exact_sharpness"
+    "Knot.Protocol.exact_sharpness",
+    "Knot.Drift.delta_le_one",
+    "Knot.Drift.low_iff",
+    "Knot.Corrected.delta_le_cost",
+    "Knot.Corrected.short_count",
+    "Knot.Corrected.optimal_selection",
+    "Knot.Corrected.minimum",
+    "Octahedron.counterexample",
+    "Octahedron.actual_fibre"
   ],
   "definition_names": [],
   "permitted_axioms": [

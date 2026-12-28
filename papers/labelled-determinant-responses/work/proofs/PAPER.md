@@ -17,9 +17,13 @@ header-includes:
 
 Choose a crossing of a labelled diagram and leave it untouched. Record the determinant before switching, after each other single switch and after each pair avoiding the chosen crossing. A four-valued normalization of those $1+\binom n2$ observations determines the entire natural-valued response on all $2^n$ subsets under the representation laws of §2. The labels stay fixed throughout.
 
-With only the low bit, the exact number of possible tables for a presented reference with diagonal completion is $2^{k(A)}$, where $k(A)=n-\operatorname{rank}_{\mathbb F_2}A-b(A)$ and $b$ counts components, including isolated vertices. A single choice of $k(A)$ additional off-root edge readings works at every starting vector. No shorter fixed-length binary record separates the possibilities. For every $n\ge3$, we construct a regular $C^1$ plane immersion attaining the maximum $2^{n-3}$, with every crossing assignment realized by an embedded lift. We give a uniform four-strand construction, including $n=3$.
+With only the low bit, every attainable record in a presented system has exactly
+$$
+2^{\,k(A)-\delta(A)},\qquad k(A)=n-\operatorname{rank}_{\mathbb F_2} A-b(A)
+$$
+distinct tables. Here $b(A)$ counts components including isolated sites. The correction is one precisely when some vector in the binary kernel of $A$ cuts two edges modulo four. Otherwise it is zero. One fixed list of $k(A)-\delta(A)$ additional edge readings away from the chosen site suffices at every start. No shorter fixed-length binary record suffices. Diagonal completion forces $\delta=0$. For every $n\ge3$ we construct a regular $C^1$ plane immersion attaining the maximum $2^{n-3}$ with every crossing assignment realized by an embedded lift.
 
-The abstract completion hypothesis has content. The octahedral graph on six sites satisfies the response laws but has no completion. Its fibres contain four tables where the uncorrected expression predicts eight. A single binary linear functional on the radical accounts for the discrepancy. We also specify the based geometric Wirtinger presentation and a square Laurent presentation for the abelianized fundamental group of the constructed cyclic cover. We distinguish these statements from reconstruction of knot types, global invariance under moves and a formal comparison with singular homology.
+The six-site octahedral response satisfies the abstract laws without a completion. It has four tables per record, where the uncorrected expression predicts eight. With two disjoint copies, the two changes can cancel in the combined reading. The resulting count is 32. We also specify the based geometric Wirtinger presentation and a square Laurent presentation for the abelianized fundamental group of the constructed cyclic cover. Knot classification, global move invariance and the formal comparison with singular homology remain separate questions.
 
 # 1. What the observations determine
 
@@ -27,7 +31,7 @@ If two complete tables agree at the measured entries after normalization, do the
 
 The main argument is in §§2–6. Section 4.3 gives a counterexample to removing a hypothesis and §4.4 gives the corrected abstract count. Sections 7–10 separate local transfer laws, global geometric assumptions and the cyclic-cover construction. Sections 11–12 retain earlier controls for comparison, with their original limitations. Sections 13–16 identify the formal statements, unresolved questions and replay instructions.
 
-This AI-assisted working revision uses the complete manuscript of 27 December and its native Lean sources. It replaces the earlier lens and smoothing argument in the main proof with an independently specified curve. The original text, diagrams and corrections remain available in the frozen edition. The five protected local comparison targets cover the finite results only. The larger geometric development has separate Lean evidence. Human review, release and external registration remain pending.
+This AI-assisted working revision uses the complete manuscript of 27 December and its native Lean sources. It replaces the earlier lens and smoothing argument in the main proof with an independently specified curve. The original text, diagrams and corrections remain available in the frozen edition. The thirteen local comparison targets cover the finite results only. The larger geometric development has separate Lean evidence. Human review, release and external registration remain pending.
 
 # 2. Finite models and normalized readings
 
@@ -39,7 +43,7 @@ $$
 T_x(s)=D(x+\mathbf1_s).
 $$
 
-The interlacement matrix is $A:\iota\times\iota\to\mathbb F$. `Response.Presented A D` says that every starting vector satisfies the normalized mirror and mixed-difference laws and that the squared table agrees with the explicit graph bracket. A diagonal completion $p$ satisfying `Cut.Completion A p` is a separate hypothesis in the low-bit counting theorems.
+The interlacement matrix is $A:\iota\times\iota\to\mathbb F$. `Response.Presented A D` says that every starting vector satisfies the normalized mirror and mixed-difference laws and that the squared table agrees with the explicit graph bracket. A diagonal completion $p$ satisfying `Cut.Completion A p` is the additional hypothesis for the uncorrected count in §4.1. Section 4.4 removes it by determining the exact period space.
 
 For a positive odd magnitude $D$, the normalized value $q(D)\in\mathbb Z/4$ is
 
@@ -131,7 +135,7 @@ $$
 k(A)=n-\rho(A)-b(A).
 $$
 
-The candidate set $\mathcal C_x$ consists of all full labelled tables from any presented system having the same short low-bit record, with the reference system also equipped with a diagonal completion.
+The candidate set $\mathcal C_x$ consists of all full labelled tables from any presented system having the same short low-bit record on these labels. For Theorem 4 assume in addition that the reference system admits a diagonal completion.
 
 **Theorem 4 (exact low-bit fibre).** For a presented reference with a completion and an omitted site,
 $$
@@ -215,9 +219,15 @@ h=1+2(u+v+w)-(uv+vw+wu)\pmod4.
 $$
 The word $012345103254$ realizes its interlacements as a double-occurrence word. The missing completion excludes a spherical drawing in the paper's model. The response and its counterexample concern the abstract laws. Adding any number of isolated vertices preserves the failure. Their regular diagonals are forced to be one, their phase factors have modulus one and they contribute no edges. This gives counterexamples for every $n\ge6$.
 
-## 4.4 The corrected exponent without a Completion hypothesis
+### The six-site proof in Lean
 
-For any Presented system put $h_2(x)=\operatorname{code}(D(x))\bmod2$ and $Q(x)=h_2(x)+h_2(0)$. Let $R=\ker A$ and $\delta=\operatorname{rank}(Q|_R)$. The graph is symmetric and loopless by `Universal.symmetric` and `Universal.loopless`, and its degrees are even by `OffRoot.even`. At the all-zero start the source row law says twice the first code increment equals the degree modulo four. Integrating the mixed differences gives
+In zero-based order the three opposite pairs are $\{0,1\},\{2,3\},\{4,5\}$. OctahedronDiag enumerates the surviving diagonals. There is one with no zeros and there are $3\cdot2^2$ with a single zero in each of two classes. OctahedronBracket factors the 169 ordered phase pairs into the sum of squares of two integer amplitudes and checks the resulting equality for all 64 starts. The switch identity transfers it to every context. OctahedronCode checks complementation and the mixed law for all distinct tested coordinates. These two parts give `Octahedron.presented`. The edges of the triangle on $0,2,4$ would require three incompatible equations $p_i+p_j=1$. Lean combines presentation and this contradiction in `Octahedron.counterexample`.
+
+## 4.4 The corrected exponent without completion
+
+**Theorem 5a (periods and corrected count, Lean).** In any presented system the low-table periods are exactly the kernel vectors whose cuts have size divisible by four. Every attainable complete low record admits $2^{k(A)-\delta(A)}$ distinct full tables. The same formula holds for the short record at every choice of omitted site. Here $\delta(A)=1$ if a kernel vector cuts two edges modulo four, and $\delta(A)=0$ otherwise.
+
+*Proof.* Put $h_2(x)=\operatorname{code}(D(x))\bmod2$ and $Q(x)=h_2(x)+h_2(0)$. Let $R=\ker A$ be the radical of the polar bilinear form. In characteristic two we must distinguish it from the radical of the quadratic form, which also requires $Q=0$. Write $\delta=\operatorname{rank}(Q|_R)$. The graph is symmetric and loopless by `Universal.symmetric` and `Universal.loopless`, and its degrees are even by `OffRoot.even`. At the all-zero start the source row law says twice the first code increment equals the degree modulo four. Integrating the mixed differences gives
 $$
 Q(v)=\sum_i(\deg(i)/2)v_i+\sum_{i<j}A_{ij}v_i v_j
       =|\partial\operatorname{supp}(v)|/2\pmod2.
@@ -230,15 +240,62 @@ $$
 $$
 distinct complete tables. With a designated site, `Short.extend`, `Protocol.fits_eq` and `Universal.compatible_eq` apply without a Completion witness. Hence the same count holds with the short record even when competitors vary over arbitrary Presented systems on the given labels.
 
-The matching supplementary bits remain available. The edge-difference map on $P$ has kernel $H$. Off-root edge coordinates separate its image by `OffRoot.edges_zero` since $P\subseteq R$. Select a basis of coordinate functionals on that image and apply `OffRoot.extra_eq`. This fixed list works for every start, with length $\dim(P/H)$, and counting rules out a shorter fixed binary encoding. This claim uses a chosen root and the paper's baseline, singleton and pair observations. On an empty vertex set the complete-record count is one and there is no root to omit.
+The matching supplementary bits remain available. The edge-difference map on $P$ has kernel $H$. Off-root edge coordinates separate its image by `OffRoot.edges_zero` since $P\subseteq R$. Select a basis of coordinate functionals on that image and apply `OffRoot.extra_eq`. This fixed list works for every start, with length $\dim(P/H)$, and counting rules out a shorter fixed binary encoding. This claim uses a chosen root and the paper's baseline, singleton and pair observations. On an empty vertex set the complete-record count is one and there is no root to omit. $\square$
+
+The formal calculation avoids division in $\mathbb Z/4$. `Drift.integrate` represents the binary difference by its double in the even subgroup. `Drift.low_iff` derives the exact graph condition. `Drift.rank_form` identifies the rank of the restricted linear functional with the graph test. `Corrected.quotient_compatible` supplies a bijection from the quotient of $P$ by the full periods to the set of tables, including competitors with different presentations. `Corrected.dimension` proves
+$$
+\dim E_A(P)+\delta(A)=k(A).
+$$
+In particular natural subtraction cannot conceal a negative dimension. `Corrected.count` and `Corrected.short_count` give the two counts. The upper bound $n-3$ still holds with natural subtraction, and the completed examples in §6 retain equality.
 
 Completion forces $\delta=0$ by `Cut.kernel_cut`. Its converse fails. In the family above, write $s_j=u_j\bmod2$. Then $x\in R$ exactly when $Bs=0$, and on $R$ the linear-in-$s$ term $a^TBs$ vanishes, so
 $$Q(x)=\sum_{jk\in E(B)}s_j s_k.$$
-For $B=K_3$ the vector with one chosen vertex per class gives $Q=1$. Thus $K_{2,2,2}$ has rank two, one component and $\delta=1$, giving **four** tables per short record. For $B=K_4$, $B$ is invertible over $\mathbb F_2$ and $\delta=0$, although triangles obstruct completion. In particular the correction is not an indicator for noncompletability.
+For $B=K_3$ the vector with one chosen vertex per class gives $Q=1$. Thus $K_{2,2,2}$ has rank two, one component and $\delta=1$, giving **four** tables per short record. In fact $v=\mathbf1_{\{0,2,4\}}$ selects one vertex from each opposite pair. Each vertex sees two selected neighbours, so $Av=0$. The three selected vertices each have two neighbours outside the support. The cut has size six and its half is odd. The kernel has 16 elements, the period space has eight, and identifying the two blockwise complements leaves four. `Octahedron.actual_fibre` proves the count for every omitted site and start. `Octahedron.four_tables` adds the full-record count, the minimum of two bits and a fixed choice for each omitted site.
+
+![A kernel shift that flips every low reading. The filled vertices select one site per pair. The dashed edges cross the cut. Each grid shows all 64 switches, numbered with site $i$ at bit $i$.](octahedral-cut.png)
+
+For $B=K_4$, $B$ is invertible over $\mathbb F_2$ and $\delta=0$, although triangles obstruct completion. In particular the correction is not an indicator for noncompletability.
+
+### A second way to recognize the correction
+
+Count the zeros and ones among the complete low readings at one start. Their difference is
+$$
+G=\sum_x(-1)^{h_2(x)}.
+$$
+Changing the start permutes the summands. Writing the second variable in $G^2$ as $x+v$ gives
+$$
+G^2=\sum_v(-1)^{Q(v)}\sum_x(-1)^{x^TAv}
+=\begin{cases}
+2^n|R|&\delta=0,\\
+0&\delta=1.
+\end{cases}
+$$
+Indeed, if $Av\ne0$, toggling any coordinate where $Av$ is one pairs opposite terms in the inner sum. On $R$ every inner term is one. A nonzero restriction of $Q$ to $R$ takes both values equally often by translation. Thus the correction is one exactly when the complete low record splits evenly between zeros and ones. This identity concerns the binary readings over starts. The state sum in §4.3 instead ranges over regular diagonals. The balance test does not lower the number of observations assumed in the short-record theorem.
+
+This is the characteristic-two distinction between the quadratic radical and the kernel of the polar form. Existing library results [5] give that distinction, cancellation for products and the binary Gauss-sum criterion in general. The application here identifies those spaces and that sum directly from the determinant readings. The Lean theorem `Balance.delta_iff` proves the zero criterion directly for the actual readings. The finite check in Orbit9 verifies the displayed square identity on each presented representative.
+
+### One bit shared across components
+
+**Proposition 5b (Lean).** Two disjoint octahedra together give 32 tables per record and need exactly five further bits.
+
+*Proof.* Let $J=\operatorname{diag}(A,A)$, where $A$ is the six-site octahedral adjacency. Use the product of the component magnitudes. A diagonal is regular exactly when both restrictions are regular. The state sum factors and the squared norms multiply. For the four possible component values $1,3,5,11$, normalization of the product gives the sum of the codes modulo four. This also follows by multiplying signed lifts $1+4a$ and $1+4b$. Thus the mixed laws hold within each block and cross terms vanish. The DoubleSplit, DoubleBracket and DoubleCode modules prove these assertions for this example.
+
+Number the mask bits from zero. Let $u$ select $0,2,4$ and $v$ select $6,8,10$. Both shifts lie in the kernel. The following entries are for the empty switch set.
+
+| Shift | Cut edges | Magnitude | Code | Low bit |
+|:---|---:|---:|---:|---:|
+| $0$ | 0 | 121 | 2 | 0 |
+| $u$ | 6 | 11 | 1 | 1 |
+| $v$ | 6 | 11 | 1 | 1 |
+| $u+v$ | 12 | 1 | 0 | 0 |
+
+By Theorem 5a the last shift preserves **every** low reading, while even the starting magnitude changes. The restriction of the single combined functional is nonzero, hence contributes one correction. The binary rank is four and there are two components. The exponent is $12-4-2-1=5$. The result follows by Theorem 5a and the selection argument, as formalized in DoublePresentation and DoubleCount. $\square$
+
+Multiplying the separate counts gives $4\cdot4=16$. That calculation presumes two separately observed low records. Observing their sum loses the distinction between two simultaneous flips and no flip. The independent Disjoint.py check compared the $4{,}096$ starts at all $4{,}096$ switches, finding 169 regular diagonals, 1,024 distinct full tables and 32 low records. It records five separating edges for each root.
 
 ## 4.5 Finite boundary and independent check
 
-The first search used parity of perfect matchings to test binary determinants, a subset transform for the diagonal choices and a tensor product of two-by-two Gaussian-integer transforms to evaluate the bracket at every start. A second implementation, G7Audit.cpp, enumerates permutation orbits fixing the last vertex. The free graph on the other vertices extends uniquely to an even graph by joining the last vertex to the odd-degree ones. For each orbit the audit tests every diagonal by binary elimination and literal idempotence, evaluates the four phase counts, checks the code polynomial, and directly groups full tables by the observed short records for every root. The polynomial test is equivalent to the mixed rule at the zero start by summing the affine first differences. At other starts the two toggled bits give its prescribed sign factor. The audit expands orbit multiplicities and matches every discrepancy label against `exceptions.csv`. It found no new discrepancy. The `first_delta` columns give the first encoded example encountered, or $-1$ when absent.
+The first search used parity of perfect matchings to test binary determinants, a subset transform for the diagonal choices and a tensor product of two-by-two Gaussian-integer transforms to evaluate the bracket at every start. A second implementation, G7Audit.cpp, enumerates permutation orbits fixing the last vertex. The free graph on the other vertices extends uniquely to an even graph by joining the last vertex to the odd-degree ones. For each orbit the audit tests every diagonal by binary elimination and literal idempotence, evaluates the four phase counts, checks the code polynomial, and directly groups full tables by the observed short records for every root. The polynomial test is equivalent to the mixed rule at the zero start by summing the affine first differences. At other starts the two toggled bits give its prescribed sign factor. The audit expands orbit multiplicities and matches every discrepancy label against `exceptions.csv`. It found no new discrepancy through eight sites. The `first_delta` columns give the first encoded example encountered, or $-1$ when absent.
 
 | Sites | Even labelled graphs | Completable | Presented | Presented only, $\delta=0$ | Presented only, $\delta=1$ |
 |---:|---:|---:|---:|---:|---:|
@@ -246,8 +303,13 @@ The first search used parity of perfect matchings to test binary determinants, a
 | 6 | 1,024 | 307 | 322 | 0 | 15 |
 | 7 | 32,768 | 3,299 | 3,719 | 315 | 105 |
 | 8 | 2,097,152 | 52,901 | 77,576 | 19,005 | 5,670 |
+| 9 | 268,435,456 | 1,148,704 | 1,945,969 | 668,115 | 129,150 |
 
-For sizes zero through four the two predicates also agree in this enumeration. The finite check establishes the first failure at six, independently of the mathematical construction proving failures in unbounded size. Lean proves the six-site noncompletion in Octahedron.no_completion. The positive presentation proof, the corrected exponent and the general family are mathematical arguments. Minimality uses finite enumeration.
+For sizes zero through four the two predicates also agree. Minimality at six is a finite computation. The six-site presentation, noncompletion and exact corrected count have Lean proofs independent of the search. The family with arbitrary even class sizes in §4.3 has a mathematical proof.
+
+The last row comes from two further enumerations. Orbit9 builds the free graph by adjoining one vertex at a time to every smaller representative. Deleting a vertex shows this reaches every class. Sorting by degree and minimizing over permutations within equal-degree blocks gives a canonical mask. The number of minimizing permutations equals the automorphism count. Weighting each of 12,346 representatives by $8!/|\operatorname{Aut}|$ recovers all $2^{28}$ even graphs on the nine fixed labels. The test constructs magnitudes by binary elimination and integer phase sums. It compares complete rows and groups them by the measured short record at each possible root. All 140 exceptional classes, weights, correction flags and witness masks are retained.
+
+Cross9 instead visits every free mask by generating permutation orbits with adjacent transpositions. It checks representatives by the matching and subset transform, solves the completion equations by propagation, and verifies the supplied witnesses in their original labels. Both enumerations agree on all exceptional classes and on the totals. Applying the old count indiscriminately would double the answer on 129,150 nine-site graphs. Subtracting a bit whenever completion fails would halve the answer on 668,115 others.
 
 The separate `Expansion.py` test checked 109 even expansions with 56,356 starts, including 28 noncompletable systems. It used binary row reduction for each candidate diagonal and compared the literal Gaussian-integer amplitude to the principal-submatrix expression, including the phase. A negative control matters here. When $B=K_4$ and all $a_j=1$, the baseline is $L(0)=1-4\cdot6+16=-7$. Truncating after the edge term gives $-23$. These have the same quaternary code but different magnitudes. Only the **code** may discard the higher terms.
 
@@ -266,7 +328,11 @@ $$
 
 For clarity, suppose a residual vector $v$ gives zero on every off-root edge. At a vertex $i$ adjacent to $r$, all neighbours except $r$ have value $v_i$. Since the degree is even and $(Av)_i=0$, the remaining value $v_r$ must be $v_i$ too. The kernel is therefore precisely the blockwise constants, also for the smaller period space in §4.4.
 
-The selected list is existential and noncomputable in the present theorem. The extra readings are full-table observations, not a decoding of the low-bit record. No efficient physical probe, noise model, or robust implementation is claimed.
+**Corollary 6a (Lean).** For an arbitrary presented system replace $k(A)$ by $k(A)-\delta(A)$ throughout Theorem 6. Restrict to $P$ in place of $\ker M_A$ in its proof. The inclusion $P\subseteq\ker M_A$ keeps the deleted-star argument valid. `Corrected.optimal_selection` puts the choice of list before the quantifier over starts. `Corrected.minimum` gives the converse even for arbitrary fixed-length encodings.
+
+**A failed measurement choice.** At root 0 of the octahedron, edges $(1,2),(1,3)$ fail on starts $0$ and $\mathbf1_{\{4,5\}}$. Both the short low record and those edge readings coincide, while the baseline magnitudes are 11 and 5. Keeping $(1,2)$ and changing $(1,3)$ to $(1,4)$ works at every start. The proofs are `Octahedron.bad_two` and `Octahedron.good_two`. At each root exactly 20 of the 28 unordered pairs work. To see this, let $s$ record the three parities within the opposite pairs. The kernel condition forces the parities to be equal. All three odd gives $Q=1$, leaving just the all-even case for a low period. Such a period is constant within each pair. Modulo global complement the three class constants have two free bits. Two edge observations separate them exactly when they compare two different unordered class pairs. Deleting the root leaves multiplicities $2,2,4$ for the three comparisons. Hence $\binom22+\binom22+\binom42=8$ choices repeat a comparison and fail. The finite audit tests all 168 rooted choices. Across 42 rooted controls, two separation tests agreed on 18,523 choices of the predicted size. Exactly 7,329 worked. The other 11,194 and the edge ordering are retained in the test results.
+
+The general list is existential and noncomputable in the present theorem. The extra readings are full-table observations, not a decoding of the low-bit record. No efficient physical probe, noise model, or robust implementation is claimed.
 
 # 6. Sharpness and regular geometric realization
 
@@ -596,7 +662,7 @@ with the expected quotient-word and generator formulas.
 
 The marked and unmarked versions of a presentation need a compatibility argument. An existential theorem about some generating family does not identify the particular family used to construct a cover. In `ClassicalProjection.chosen_marked_wirtinger` we take the actual equivalence $P=C.\mathrm{wirtinger}(k,r,x)$. For every site $i$ the image $m_i$ of the corresponding generator equals the inverse of the safe positive-normal circle in its outgoing slot, after the same change of basepoint for all sites. Such points exist in every slot. On free words the lift of $m$ equals $P$ composed with the presentation quotient, as follows by equality on generators. Surjectivity and the normal closure formula for the kernel follow from the quotient and injectivity of $P$. Every $m_i$ has degree $+1$. This pins down the convention used to construct the cyclic cover, without choosing meridians independently at different sites.
 
-The 199 native modules were rebuilt from source. The Lean kernel replayed 3,399 project constants over 57 external roots. The separate 228-module replay includes the new comparison with the particular equivalence used in the cover construction. The earlier linter failure in the historical based-presentation client, the arbitrary-stem counterexamples and the difference between conjugate-inverse relators and literal word equality remain recorded.
+The 199 native modules were rebuilt from source. The Lean kernel replayed 3,399 project constants over 57 external roots. The combined replay includes the new comparison with the particular equivalence used in the cover construction. The earlier linter failure in the historical based-presentation client, the arbitrary-stem counterexamples and the difference between conjugate-inverse relators and literal word equality remain recorded.
 
 ## 9.2 Agreement of the determinants for every switch
 
@@ -734,9 +800,9 @@ Reversible cuts, visible-split catalogues, and large bank replays remain finite 
 
 # 13. Evidence for this revision
 
-The proof sources and test programs accompany this manuscript in separate directories. The five Palomar targets are reconstruction, short fibre, optimal selection, minimum length and finite sharpness. The exact protected local comparison used independently elaborated declarations and checked both NanoDa and the Lean kernel. The regular realization, geometric Wirtinger proof and Laurent presentation lie outside those five targets.
+The Palomar candidate compares thirteen statements. The original five concern reconstruction, the completed short fibre, optimal selection, minimum length and finite sharpness. Eight additions cover the one-bit bound, exact period condition, bound by the original cost, corrected short count, selection, minimum, six-site counterexample and its four-table count. The local comparison uses independently elaborated declarations and checks both NanoDa and the Lean kernel. The balance criterion, concrete edge choices, paired example, regular realization, geometric Wirtinger proof and Laurent presentation have separate Lean evidence.
 
-The native replay covers 199 modules. A second run replays those same sources together with 29 extension modules, with 3,883 declarations in the combined kernel check. The extension includes the all-size regular construction and the positive-site Laurent presentation. The additional general propositions on even expansions, corrected counts and the finite minimality searches in §4 have ordinary proofs or computational evidence as stated there. The noncompletion assertion for the particular six-site graph has an additional Lean proof.
+The combined kernel replay checks the 199 native modules together with the extensions. The accompanying module inventory records the source, types and axiom dependencies. The general expansion proposition and the finite minimality search have the status given in §4.5. The independent verifier checks the listed finite statements only. It does not certify a paper or confer registration.
 
 # 14. Corrections and negative results
 
@@ -744,7 +810,8 @@ The frozen correction list in §14 of the 27 December edition is retained in ful
 
 - Replacing $n-3$ by $n-4$ already fails at $n=4$. On $K_{2,2}$, reverse only the two hub signs. For a common switch set the possible magnitude pairs are $(1,1),(3,5),(5,3)$. The codes of $3$ and $5$ are $3$ and $1$ and their low bits agree. The baselines differ. The protected comparison inputs were also tested against this altered bound and a statement mismatch was correctly reported.
 - Swapping the even and odd second passes, changing a cap sign or reversing the orientation was detected in all twelve small tests. Reversing the ordinary tail is undetectable at one letter. The independent arithmetic check counted 20,286 event pairs and 2,176 jet joins. These controls supplement the analytic proof.
-- The previous claim that presentation might force completion fails at six sites. Even noncompletion by itself cannot decide the one-bit correction. The nonunit action control in §10 shows a separate failure of row restoration.
+- Presentation need not force completion. On the six-site witness, deleting any one of the 13 regular diagonals corrupts all 64 starts. Reversing the edge sign breaks 24,576 of 30,720 ordered mixed tests. Taking the raw floor before sign normalization breaks 19,200. Holding the starting sign vector fixed when it should change breaks 2,600 of 4,096 squared phase tests. A common phase rotation survives because a squared norm discards it.
+- The paired example refutes adding one correction per affected block. Two true edges can fail even at the optimal budget. Even noncompletion by itself cannot decide the one-bit correction. The nonunit action control in §10 shows a separate failure of row restoration.
 - The sign, relator, mirror, cyclic-mask, mesh-index and absent-input warnings in §§7–12 still apply. In particular the $6_3$ documentation objection and persistent-triple objection were withdrawn. The earlier line-index discrepancy affects references to lines, not the existence of the declarations.
 
 # 15. Scope and remaining work
@@ -759,7 +826,7 @@ No physical clearance, priority, arbitrary-isotopy classification or external ac
 
 The frozen source is commit 3b7a86cb in the relational-atlas-lean repository. The branch directory work/proofs holds this revision. Use Lean 4.35.0 with Mathlib at revision 56a00585. The corresponding toolchain and full manifest are in native/lean. The project replay builds native sources and extensions in an empty directory and replays them against the external imports. The separate palomar directory records the comparison inputs, amended freeze, allowed axioms, policy versions, executable hashes and failures. Both projects preserve the parent repository toolchain.
 
-The controls directory contains both labelled and orbit-based searches. The former stores every discrepancy as a size and a bit pattern for the graph on the first $n-1$ vertices in lower-triangular row order, followed by the completion flag and the presentation failure code. Edges to the last vertex are forced by degree parity. A zero failure code means all tests passed. The independent checker consumes these discrepancy records and must exhaust them exactly. Parameter controls, square-matrix tests and invalid-action witnesses remain available there. The accompanying claim ledger separates mathematical proofs, Lean results, finite computations, inherited historical controls and open questions.
+The controls directory contains both labelled and orbit-based searches through eight sites. At nine sites the two orbit implementations use the same free-mask order and separate procedures for recovering the orbits. The direct labelled search stores every discrepancy as a size and a bit pattern for the graph on the first $n-1$ vertices in lower-triangular row order, followed by the completion flag and the presentation failure code. Edges to the last vertex are forced by degree parity. A zero failure code means all tests passed. The independent checker consumes these discrepancy records and must exhaust them exactly. Parameter controls, square-matrix tests and invalid-action witnesses remain available there. The accompanying claim ledger separates mathematical proofs, Lean results, finite computations, inherited historical controls and open questions.
 
 # References and source anchors
 
@@ -770,3 +837,5 @@ The controls directory contains both labelled and orbit-based searches. The form
 [3] J. Hass and T. Nowik, *Invariants of Knot Diagrams*, arXiv:0708.2509, §2. Background for crossing-local smoothing data, not evidence for whole-table invariance. <https://arxiv.org/abs/0708.2509>
 
 [4] Jeromie Beasley, *Labelled determinant responses, geometry and instruments*, [companion working text](https://github.com/dicipler-pixel/relational-atlas-lean/tree/db2a3d41ac8d7274bf97f5f0b926f8afb91f707f/papers/labelled-determinant-responses/work/geometry), §§3–5, 28 December 2026.
+
+[5] Tau Ceti Project, source snapshot aa5dd2c1. See the [quadratic radical and product results](https://github.com/TauCetiProject/TauCeti/blob/aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c/TauCeti/LinearAlgebra/QuadraticForm/Radical.lean) and [binary Gauss sum](https://github.com/TauCetiProject/TauCeti/blob/aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c/TauCeti/LinearAlgebra/QuadraticForm/Arf/Basic.lean). The proofs in this project use the pinned Mathlib environment.

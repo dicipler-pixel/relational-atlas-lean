@@ -1,5 +1,5 @@
 name = "LabelledResponses"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
@@ -16,3 +16,4 @@ globs = ["Knot.+"]
 
 [[lean_lib]]
 name = "Solution"
+roots = ["Solution", "Drift", "Corrected", "OctahedronData", "OctahedronDiag", "OctahedronCode", "OctahedronBracket", "Octahedron", "OctahedronRank", "OctahedronCount"]

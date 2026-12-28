@@ -1,10 +1,10 @@
 id	result	basis	remaining_scope
 K01	PASS	palomar/verification.json • Knot.Bracket.reconstruct	Represented responses, same labels, no knot classification
-K02	PASS	palomar/verification.json • Knot.Protocol.short_fibre	Presented reference with separate Completion, truncated subtraction
-K03	PASS	palomar/verification.json • optimal_selection and minimum	One fixed list works within each fibre across starts, no efficient algorithm asserted
+K02	PASS	Knot.Protocol.short_fibre and Knot.Corrected.short_count • palomar/verification.json	Original exponent with Completion. Subtract the graph correction for every presented system.
+K03	PASS	Protocol and Corrected optimal_selection and minimum • extensions/EdgeControl.lean	A fixed list per root for every start. Arbitrary optimal-length lists can fail. No efficient general algorithm asserted.
 K04	PASS	extensions/Completion.lean • completion_iff_matrix_idempotent	Algebraic idempotence only
 K05	PASS witnesses / historical minimality	extensions/Words.lean • §§3.1 and 14	No Lean minimality theorem
-K06	FAIL universal implication / PASS mathematical counterexample	§§4.3–4.5 • extensions/Octahedron.lean • controls/G7Audit.csv	Lean proves noncompletion. Ordinary proof of presentation and corrected count. First failure at six by computation.
+K06	FAIL universal implication / PASS Lean counterexample and repair	§§4.3–5 • Drift, Corrected, Octahedron, OctahedronCount, DoubleCount • controls/orbit9.csv	Four tables at six sites, 32 on two copies. First failure at six by enumeration. General even expansions have an ordinary proof.
 K07	PASS	palomar/verification.json • exact_sharpness and native/lean/Knot/World.lean • Drawing.sharp	Comparator checks the finite algebra. Spherical theorem separately replayed.
 K08	PASS	extensions/RegularSharp.lean • Extremal.regular_sharpness	Uniform construction for every m and q=m+1. Older lens construction is separate.
 K09	PASS specified family and same-label statements	extensions/PlaitOrder.lean, Pair2Transport.lean, SameWord.lean, Mirror.lean	General transport library for arbitrary label types remains open

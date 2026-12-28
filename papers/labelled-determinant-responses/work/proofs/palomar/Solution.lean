@@ -1,12 +1,14 @@
 module
 public import Knot.Protocol
+public import OctahedronCount
 
 /-!
 # Exact finite fibre and extremal response
 
-Three targets are the native proofs in Knot.Bracket and Knot.Protocol.
-The remaining two combine the transported cardinality, component quotient
-and rank results at exactly the short-record interface.
+The original targets include three proofs in Knot.Bracket and Knot.Protocol.
+The next two combine the transported cardinality, component quotient
+and rank results at exactly the short-record interface. The additional
+targets are supplied by the imports of OctahedronCount.
 -/
 @[expose] public section
 noncomputable section

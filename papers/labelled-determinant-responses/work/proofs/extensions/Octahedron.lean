@@ -1,19 +1,21 @@
-import Knot.Cut
-import Mathlib.Algebra.BigOperators.Fin
+module
+public import OctahedronCode
+public import OctahedronBracket
 
+@[expose] public section
 namespace Octahedron
-def mat (i j : Fin 6) : ZMod 2 := if i.val / 2 = j.val / 2 then 0 else 1
 
-theorem no_completion (p : Fin 6 → ZMod 2) : ¬ Knot.Cut.Completion mat p := by
-  intro h
-  have tri (i j : Fin 6) (a : mat i j = 1)
-      (z : (∑ k, mat i k * mat k j) = 0) : 0 = 1 + p j + p i := by
-    simpa only [z,a,one_mul,mul_one] using h i j
-  have u := tri 0 2 (by decide) (by decide)
-  have v := tri 2 4 (by decide) (by decide)
-  have w := tri 4 0 (by decide) (by decide)
-  exact (show ∀ a b c : ZMod 2, 0 = 1+b+a → 0 = 1+c+b → 0 = 1+a+c → False
-    by decide) (p 0) (p 2) (p 4) u v w
+/-- The six-site octahedral response obeys the native laws at every start. -/
+theorem presented : Knot.Response.Presented mat mag := by
+  intro x
+  exact ⟨valid x, bracket x⟩
+
+/-- A presentation need not admit a diagonal completion. -/
+theorem counterexample : Knot.Response.Presented mat mag ∧ ¬ ∃ p, Knot.Cut.Completion mat p := by
+  refine ⟨presented, ?_⟩
+  rintro ⟨p,hp⟩
+  exact no_completion p hp
+
 end Octahedron
 
-#print axioms Octahedron.no_completion
+#print axioms Octahedron.counterexample

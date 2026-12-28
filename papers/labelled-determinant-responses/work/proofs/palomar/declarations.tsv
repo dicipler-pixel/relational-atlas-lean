@@ -50,7 +50,22 @@ Knot.magnitude	def	253	Knot/Main.lean	70	reuse	indexing by the excess over three
 Knot.Protocol.fits	def	261	Knot/Protocol.lean	20	reuse	all presentations and the supplement seen on each fibre
 Knot.Protocol.Edge	abbrev	266	Knot/Protocol.lean	35	reuse	all presentations and the supplement seen on each fibre
 Knot.Protocol.observe	def	270	Knot/Protocol.lean	38	reuse	all presentations and the supplement seen on each fibre
-Knot.Protocol.short_fibre	theorem	275	Solution.lean	19	new assembly	K02, fits_eq + Universal.count + Components.cost_eq + Count.bound
+Knot.Protocol.short_fibre	theorem	275	Solution.lean	21	assembly	K02, fits_eq + Universal.count + Components.cost_eq + Count.bound
 Knot.Protocol.optimal_selection	theorem	281	Knot/Protocol.lean	91	reuse	K03, one off-root choice before quantification over starts
 Knot.Protocol.minimum	theorem	286	Knot/Protocol.lean	110	reuse	K03, arbitrary fixed-length binary injection iff cost bound
-Knot.Protocol.exact_sharpness	theorem	290	Solution.lean	28	new assembly	K07 algebra, family_presented + Family.hp + Sharp + sharp_short
+Knot.Protocol.exact_sharpness	theorem	290	Solution.lean	30	assembly	K07 algebra, family_presented + Family.hp + Sharp + sharp_short
+Knot.Cut.lift	def	303	Knot/Cut.lean	25	reuse	lift a single bit to the quaternary ring
+Knot.Cut.Kernel	def	306	Knot/Cut.lean	59	reuse	binary adjacency kernel
+Knot.Cut.cut	def	310	Knot/Cut.lean	63	reuse	quaternary count of edges across the support cut
+Knot.Drift.delta	def	318	Drift.lean	13	new	indicator for a nonzero cut value on the kernel
+Knot.Drift.delta_le_one	theorem	323	Drift.lean	17	new	the indicator is binary
+Knot.Drift.low_iff	theorem	327	Drift.lean	56	new	criterion for equality of every low entry
+Knot.Corrected.delta_le_cost	theorem	337	Corrected.lean	96	new	the correction fits in the original exponent
+Knot.Corrected.short_count	theorem	340	Corrected.lean	109	new	exact count among competing presentations without completion
+Knot.Corrected.optimal_selection	theorem	344	Corrected.lean	119	new	fixed off-root selection for the corrected length
+Knot.Corrected.minimum	theorem	350	Corrected.lean	114	new	sharp binary coding threshold without completion
+Octahedron.mat	def	357	OctahedronData.lean	7	new	three pairs of mutually nonadjacent vertices
+Octahedron.pair	def	360	OctahedronData.lean	9	new	half the sum of signs on one pair
+Octahedron.mag	def	363	OctahedronData.lean	11	new	six-site determinant magnitudes
+Octahedron.counterexample	theorem	370	Octahedron.lean	14	new	explicit presentation with no completion
+Octahedron.actual_fibre	theorem	377	OctahedronCount.lean	19	assembly	cost three, correction one and every short fibre of size four

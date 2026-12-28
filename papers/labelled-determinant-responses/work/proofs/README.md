@@ -1,20 +1,33 @@
 # Labelled determinant responses
 
-[29-page working manuscript](PAPER.pdf) · [Editable paper](PAPER.md) · [What has been proved](CLAIMS.tsv) · [Geometry cross-check](INTERFACE.md) · [Master-gate record](GATE.md)
+[32-page working manuscript](PAPER.pdf) · [Editable paper](PAPER.md) · [What has been proved](CLAIMS.tsv) · [Geometry cross-check](INTERFACE.md) · [Master-gate record](GATE.md)
 
 Jeromie Beasley · 28 December 2026 · AI-assisted draft for review
 
-Leave one crossing untouched. Keep the normalized determinant at the starting picture and at single and double switches elsewhere. Four-valued readings recover the full labelled magnitude table. Binary readings leave exactly \(2^{n-\operatorname{rank} A-b(A)}\) possibilities under the completion hypothesis. The worst case needs exactly \(n-3\) more bits for every \(n\ge3\). The ambiguity counts distinct tables on a fixed label set.
+Leave one crossing untouched. Record the normalized determinant initially and after single and double switches elsewhere. Four-valued readings recover the whole labelled magnitude table. Binary readings leave exactly
+
+$$2^{n-\mathrm{rank}_{\mathbb F_2}(A)-b(A)-\delta(A)}$$
+
+possibilities for every presented system. Here $b$ counts components including isolates. The correction $\delta$ is one precisely when a binary kernel vector cuts two edges modulo four. Diagonal completion forces zero correction. The sharp $n-3$ result holds for every $n\ge3$.
 
 [RegularSharp.lean](extensions/RegularSharp.lean) constructs a regular projection for every size, matching the first and second visits and the signs of the ordered tangents. The theorem gives all overpass lifts. The accompanying [four-strand plot](regular-plat.png) shows the odd and even cases. The [earlier geometric work](../geometry/regular.tex) uses different curves.
 
-**Why completion matters.** An abstract response on the octahedral graph has four possible tables where blindly applying the uncorrected formula gives eight. Section 4 proves a family of counterexamples and gives the one-bit correction. [Two independent searches](controls/) agreed on every exception through eight sites. Classical projections already supply a completion. The sharp result is unchanged.
+**Two checks on the one-bit correction**
+
+| Example | Uncorrected count | Correct count | Minimum extra bits |
+|---|---:|---:|---:|
+| [One octahedron](extensions/OctahedronBits.lean) | 8 | 4 | 2 |
+| [Two disjoint octahedra](extensions/DoubleCount.lean) | 64 | 32 | 5 |
+
+![The six cut edges and all 64 low readings before and after the shift on sites 0, 2 and 4](octahedral-cut.png)
+
+The [period theorem](extensions/Drift.lean) and [quotient proof](extensions/Corrected.lean) explain both rows. With two copies the changes can cancel. Multiplying the separate counts gives 16 and misses half the possibilities. The [edge control](extensions/EdgeControl.lean) proves that even two genuine edges can fail in the first row and exhibits a successful replacement. The [audit](audit/correction-review.md) distinguishes this application from the general theory of quadratic forms in characteristic two.
 
 **Where the proofs live**
 
-* [Palomar candidate](palomar/) isolates the five finite statements and the real comparison configuration. The [local verification](palomar/verification.json) used the protected stock Comparator with NanoDa and Lean on the recorded exports. This directory alone is the candidate project. The surrounding research repository is outside the candidate.
+* [Palomar candidate](palomar/) isolates thirteen finite statements and the real comparison configuration. The [local verification](palomar/verification.json) used the protected stock Comparator with NanoDa and Lean on the recorded exports. This directory alone is the candidate project. The surrounding research repository is outside the candidate.
 * [Native sources](native/) contain the signed relations, generation and inverse map. [MarkedChoice](extensions/MarkedChoice.lean) identifies the particular marked equivalence used for the cover. [GeometricLaurent](extensions/GeometricLaurent.lean) presents the abelianization of the upstairs fundamental group with its deck action. The formal singular-homology and Fitting comparisons remain open.
-* [Proof inventory](audit/modules.tsv) links each declaring module to the actual types and axiom reports. The two check-only modules are listed in the build receipt. [Tests](controls/README.md) include all 25,110 discrepancy labels and 764 failure rows from invalid-action tests.
+* [Proof inventory](audit/modules.tsv) links each declaring module to the actual types and axiom reports. The two check-only modules are listed in the build receipt. [Tests](controls/README.md) retain all 25,110 discrepancies through eight sites, every exceptional orbit at nine sites, 11,194 failed edge choices and 764 invalid-action rows.
 
 ## Replay
 

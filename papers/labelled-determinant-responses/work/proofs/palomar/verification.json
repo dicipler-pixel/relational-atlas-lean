@@ -1,21 +1,21 @@
 {
   "date": "2026-12-28",
-  "scope": "Local export-mode comparison only. Registry verification, source sandbox build and owner release remain open.",
+  "scope": "Local export-mode comparison. No official registry action. Fresh network-resolved Lake build and owner release remain open.",
   "project_build": {
-    "method": "Fresh direct lean -j1 compilation from source using the pinned Mathlib environment, no prior project object files in the final proof build.",
+    "method": "Fresh direct lean -j1 compilation with the pinned Mathlib environment and new project object directory. Warnings treated as errors except for the deliberate statement slots.",
     "sources": "sources.tsv",
-    "modules": 22,
+    "modules": 31,
     "solution_exit": 0,
     "challenge_exit": 0,
-    "statement_holes": 5,
-    "challenge_sha256": "864f5fbdf8efd72125abee5b14518161ab32413b6bdefc5963e95da5dc70875f",
-    "solution_sha256": "4c921d7e873db988fc63f658c613bcd6334d2e1c297e50a55f374e5d2791c590",
+    "statement_holes": 13,
+    "challenge_sha256": "c2c3f0e5924d38f7ab713c7087ab370d389d2ef7826057935225b46f2bab3dc8",
+    "solution_sha256": "cf44fa4cb042c555e96ea755a56a9ee5149a2718db45eeb9028ebfbcd05cb594",
     "axiom_report": "elaborated.txt",
-    "type_match": true,
-    "axioms": [
+    "printed_type_match": true,
+    "permitted_axioms": [
       "propext",
-      "Classical.choice",
-      "Quot.sound"
+      "Quot.sound",
+      "Classical.choice"
     ],
     "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
@@ -26,17 +26,25 @@
       "Knot.Protocol.short_fibre",
       "Knot.Protocol.optimal_selection",
       "Knot.Protocol.minimum",
-      "Knot.Protocol.exact_sharpness"
+      "Knot.Protocol.exact_sharpness",
+      "Knot.Drift.delta_le_one",
+      "Knot.Drift.low_iff",
+      "Knot.Corrected.delta_le_cost",
+      "Knot.Corrected.short_count",
+      "Knot.Corrected.optimal_selection",
+      "Knot.Corrected.minimum",
+      "Octahedron.counterexample",
+      "Octahedron.actual_fibre"
     ]
   },
   "comparison": {
-    "transport": "Offline x86_64 Linux guest running stock Lake. Identical host and guest lean, lake, leanchecker, leanexport and nanoda_bin executable hashes.",
+    "transport": "Offline x86_64 Linux guest. Host and guest use the same Lean, Lake, leanchecker, leanexport and NanoDa binaries.",
     "exports": "exports.sha256",
     "guest_os": "Linux (none) 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux",
     "bubblewrap": "0.12.0",
     "isolated": true,
-    "config_sha256": "523bbe20fde1d383983fdbca708a2872b0ae81c59d5150bdaca22e5d6e45a153",
-    "guest_receipt_sha256": "d20d9bc0fb08978d984e6e109bce881331f1395722a8bf4cf39dfbe861104c1a",
+    "config_sha256": "853d36524893de55d2ea93e31300902baf9f9ce04a5ad44b04bef72ef0cb92d6",
+    "guest_receipt_sha256": "bbc8c45473ca3531551b21e484ae2f375253751266946a56a264c25bc83cfd99",
     "command": "lake comparator --challenge-from-export Challenge.jsonl --solution-from-export Solution.jsonl",
     "result": [
       "ISOLATED",
@@ -51,23 +59,19 @@
       "RUN_RESULT=0"
     ],
     "comparator_exit": 0,
-    "emulator_exit": 0
-  },
-  "standalone": {
-    "command": "con-ron --verified --jobs=2 Solution.jsonl",
-    "exit": 0,
-    "sha256": "755373e9d412f5341a3fd67e2fccd1d4cb4d9e4cf07a66f6ddc40f3e1051ee21",
-    "result": [
-      "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul",
-      "con-ron: accepted 16876 declarations (--verified)"
-    ]
-  },
-  "negative": {
-    "change": "Replace short_fibre bound n−3 by n−4",
-    "challenge_sha256": "ec5438a5fc12a57d0328816097a1ea18d5274133cd7401043158aadb79a2556e",
-    "export_sha256": "bada7d8e527e315220bf18d2f0c244156696c80b67882dc110970369a29cef8a",
-    "exit": 1,
-    "result": "error: Challenge and solution theorem statement do not match: 'Knot.Protocol.short_fibre'"
+    "emulator_exit": 0,
+    "monitor": {
+      "virtualization": "QEMU TCG, guest RAM 2400 MiB, one virtual CPU, no network device",
+      "samples": 129,
+      "seconds_between_samples": 5,
+      "backing": "Default anonymous guest memory",
+      "user_ticks": 64611,
+      "system_ticks": 349,
+      "peak_anonymous_kib": 1755876,
+      "elapsed_sample_seconds": 642,
+      "peak_observed_qemu_rss_kib": 1854608,
+      "minimum_sampled_host_available_kib": 1963988
+    }
   },
   "executable_sha256": {
     "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
@@ -76,5 +80,88 @@
     "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
     "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5",
     "con-ron": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec"
+  },
+  "retained_attempts": [
+    {
+      "stage": "First expanded freeze",
+      "sha256": "9e32293c374007509e84406b74351b0a194fc0218ca985844e466c7562413436",
+      "issue": "Printed implicit argument order in Drift.low_iff differed from the separately elaborated solution."
+    },
+    {
+      "stage": "Second expanded freeze",
+      "sha256": "6798ba83aa8be3d2a5671d8bd87c22820540bbec0b0245447f599f08ec9f21f0",
+      "guest_result": 1,
+      "issue": "Different compiler-generated proof constants for the finite decision procedure in Drift.delta.",
+      "log_sha256": "5dc8bfb77afa2f4f6f330f2deae96a5241528a963c58d76332514f316fd347cc"
+    },
+    {
+      "stage": "Third freeze, host precheck",
+      "issue": "Host denied bwrap NETLINK_ROUTE after exact comparison.",
+      "exit": 1,
+      "log_sha256": "bff4bbf71a0b76d9282dc0a1855ec7b7cecca64f0405b2b83892d633496a7c31"
+    },
+    {
+      "stage": "Third freeze, first guest",
+      "issue": "QEMU killed during NanoDa under concurrent load. No kernel verdict.",
+      "exit": 137,
+      "log_sha256": "e8448efb72037caf7ebdee95fee2b089d9d5aa9b50bf8cb888e51dff965c67f5"
+    },
+    {
+      "stage": "Third freeze, second guest",
+      "issue": "Second host SIGKILL during NanoDa. No kernel verdict.",
+      "exit": 137,
+      "log_sha256": "325e29934e1d1aecbd8865246d74438cf578ea0256e3d0ad3fb2022b332e5f93",
+      "peak_observed_qemu_rss_kib": 1716772,
+      "minimum_sampled_host_available_kib": 1292172
+    },
+    {
+      "stage": "Third freeze, disk-backed guest",
+      "issue": "Exact comparison and NanoDa accepted. Session interrupted during the Lean kernel after sustained disk write pressure and no final verdict.",
+      "session_exit": 130,
+      "log_sha256": "37b523c8e9f7921f2e46de92d8f20fab072ad30bf6097183968c3ed3e4c7be8b",
+      "guest_ram_mib": 4900,
+      "backing": "Temporary unlinked file with zero hardlinks, discarded on close",
+      "elapsed_sample_seconds": 2799,
+      "peak_observed_qemu_rss_kib": 1151212,
+      "minimum_sampled_host_available_kib": 1077296
+    }
+  ],
+  "negative": [
+    {
+      "name": "n4",
+      "mutate": "cost A ≤ Fintype.card ι - 3",
+      "replace": "cost A ≤ Fintype.card ι - 4",
+      "source": "f2f274fc1483e368de5053a87655a9678034ca0808ea80a475eb82dd2a9c6090",
+      "export": "e7f4dd202050e66f28b0d07d240a737d7f9fcefdd01cf2d5285f6e7cf0998e07",
+      "exit": 1,
+      "result": "error: Challenge and solution theorem statement do not match: 'Knot.Protocol.short_fibre'"
+    },
+    {
+      "name": "corrected",
+      "mutate": "2 ^ (cost A - Drift.delta A) := by sorry",
+      "replace": "2 ^ cost A := by sorry",
+      "source": "7fe7316fa448e780068b286b14e8e3cd303f5899bf344a4c9a8b0d411ac019a7",
+      "export": "75aae4d0580086c70d3e8da3843c133301868c41ef609cca3fafbbae05fcdfb1",
+      "exit": 1,
+      "result": "error: Challenge and solution theorem statement do not match: 'Knot.Corrected.short_count'"
+    },
+    {
+      "name": "short",
+      "mutate": "s.card ≤ 2 → a s = b s",
+      "replace": "s.card ≤ 1 → a s = b s",
+      "source": "8064837f34d1ad94f91c8c006708281a7bd74e56e1e8ed0107b26e8e5d0a5d83",
+      "export": "26f3a0a8e65575e78d7b14c64b9b73117fb5dcfd46e0b45794473c31563a8f48",
+      "exit": 1,
+      "result": "error: Const does not match between challenge and target 'Knot.Short.agree'"
+    }
+  ],
+  "standalone": {
+    "command": "con-ron --verified --jobs=1 Solution.jsonl",
+    "exit": 0,
+    "sha256": "a2938e25f62f00aa21a1b6b5a1e41462750ef7a66ea5c4961d580579421d1403",
+    "result": [
+      "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul",
+      "con-ron: accepted 16989 declarations (--verified)"
+    ]
   }
 }

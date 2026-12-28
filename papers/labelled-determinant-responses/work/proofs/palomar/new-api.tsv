@@ -1,0 +1,66 @@
+module	line	declaration	audit
+Drift	13	Knot.Drift.delta	Use Cut.Kernel and Cut.cut directly. The existential depends only on the graph.
+Drift	17	Knot.Drift.delta_le_one	Eliminate the two branches. No presentation or choice of root is required.
+Drift	21	Knot.Drift.kernel_iff	LinearMap.mem_ker plus extensionality, so the existing coordinate kernel is unchanged.
+Drift	25	Knot.Drift.bit	Use Cut.red and Bracket.code on the unswitched magnitude.
+Drift	30	Knot.Drift.slope	Reuse Pairs.row and OffRoot.even to avoid assuming a diagonal completion.
+Drift	41	Knot.Drift.integrate	Apply Cut.cut_of_slope to the presented graph.
+Drift	47	Knot.Drift.translate	Use the polar identity after a kernel shift, then injectivity of twice.
+Drift	56	Knot.Drift.low_iff	Recover every binary mask and test slopes. Equality at the baseline alone would be insufficient.
+Drift	89	Knot.Drift.form	Restrict the based binary response to the adjacency kernel. Additivity uses translation and scalars are binary.
+Drift	98	Knot.Drift.form_zero	Use twice_inj to compare zero in the field with zero in the quaternary ring.
+Drift	104	Knot.Drift.P	Map the restricted kernel along its existing subtype map.
+Drift	107	Knot.Drift.mem_period	Unpack kernel membership in the ambient vector space for all signs.
+Drift	115	Knot.Drift.low_iff_period	Combine low_iff with mem_period for the quotient proof.
+Drift	119	Knot.Drift.period_le	Project the adjacency-kernel condition. A zero cut alone need not imply kernel membership.
+Drift	122	Knot.Drift.rank_form	An image in the binary field is zero or all. Reuse LinearMap.range_eq_top and range_eq_bot.
+Drift	148	Knot.Drift.finrank_relation	Submodule.finrank_map_subtype_eq plus LinearMap.finrank_range_add_finrank_ker.
+Drift	153	Knot.Drift.delta_of_completion	Use Cut.kernel_cut with the symmetry and looplessness derived from presentation.
+Corrected	15	Knot.Corrected.quotient_compatible	Use LinearMap.quotKerEquivRange. The equivalence targets tables across all presentations via Universal.compatible_eq.
+Corrected	44	Knot.Corrected.period_dimension	Transport the edge kernel into any valid period subspace with ker_comp and map_comap_subtype.
+Corrected	62	Knot.Corrected.select_period	Apply Select.choose to the restricted edge image, using OffRoot.edges_zero for any subspace of the adjacency kernel.
+Corrected	86	Knot.Corrected.dimension	Combine rank-nullity, period_dimension and finrank_relation before natural subtraction.
+Corrected	96	Knot.Corrected.delta_le_cost	Use the additive dimension identity to exclude a negative corrected exponent.
+Corrected	102	Knot.Corrected.count	Use Count.size and Nat.card_congr after passing through the quotient and range, even on the empty graph.
+Corrected	109	Knot.Corrected.short_count	Reuse Protocol.fits_eq to transfer the full-record count to the specified short record.
+Corrected	114	Knot.Corrected.minimum	Apply bits_iff to arbitrary binary embeddings of the corrected short fibre.
+Corrected	119	Knot.Corrected.optimal_selection	Use select_period before introducing x. OffRoot.extra_eq removes any need to observe the starting sign vector.
+Corrected	137	Knot.Corrected.bound	Apply Nat.sub_le and Count.bound to the presented matrix.
+Corrected	141	Knot.Corrected.upper	Use Nat.pow_le_pow_right after substituting the corrected count.
+OctahedronData	7	Octahedron.mat	Consecutive opposite pairs give K2,2,2 on Fin 6.
+OctahedronData	9	Octahedron.pair	Use val in the original binary field to form integer half-sums.
+OctahedronData	11	Octahedron.mag	Apply Int.natAbs to the signed lift for the three independent pairs.
+OctahedronData	17	Octahedron.no_completion	Use three triangular edges and zero common-neighbour parity. This refutes every proposed diagonal.
+OctahedronDiag	7	Octahedron.vec	Use explicit six-way coordinate enumeration for arbitrary value types.
+OctahedronDiag	16	Octahedron.vec_self	Check function extensionality pointwise at the six possible inputs.
+OctahedronDiag	21	Octahedron.State	Index states by Fin 6 into Bool, matching Bracket.regular.
+OctahedronDiag	24	Octahedron.good	Enumerate the all-ones state and twelve choices of zeros in two different pairs.
+OctahedronDiag	39	Octahedron.good_nodup	Check distinctness in the kernel so no state is counted twice.
+OctahedronDiag	41	Octahedron.allowed	Use Finset over the duplicate-free list.
+OctahedronDiag	44	Octahedron.regular_check	Check regularity against list membership for all six Boolean coordinates with decide +kernel.
+OctahedronDiag	49	Octahedron.regular_iff	Use vec_self to recover arbitrary Boolean states from the finite check.
+OctahedronCode	7	Octahedron.flip	Single binary toggle used in the mixed difference.
+OctahedronCode	10	Octahedron.complement_check	Check complement equality for all six coordinates.
+OctahedronCode	14	Octahedron.complement	Transfer the complement calculation to arbitrary signs via vec_self.
+OctahedronCode	18	Octahedron.mixed_check	Check the four-valued mixed rule for all signs and every ordered pair of distinct sites.
+OctahedronCode	25	Octahedron.mixed	Transfer the mixed calculation via vec_self.
+OctahedronCode	31	Octahedron.flip_mask	Use Readings.mask to lift a toggle through an existing context excluding that site.
+OctahedronCode	36	Octahedron.valid	Assemble Pairs.Valid at every start. The switch context omits both queried sites.
+OctahedronBracket	8	Octahedron.partialSum	Use the original sum over ordered pairs, restricted to the thirteen surviving states.
+OctahedronBracket	11	Octahedron.restrict	Use Finset.sum_subset and regular_iff to remove exactly the zero contributions.
+OctahedronBracket	23	Octahedron.arg	Encode the mismatch count modulo four.
+OctahedronBracket	26	Octahedron.amplitude	Sum real phases and quarter-turn phases separately.
+OctahedronBracket	29	Octahedron.split_phase	Reduce the real part of a phase difference to the dot product of two phase vectors.
+OctahedronBracket	38	Octahedron.norm_eq	Apply Finset.sum_mul_sum to obtain the two squares.
+OctahedronBracket	45	Octahedron.phase_check	Kernel-check the factorized expression over all six sign coordinates.
+OctahedronBracket	51	Octahedron.phase	Apply restrict and norm_eq, then vec_self, to arbitrary starts.
+OctahedronBracket	56	Octahedron.switched_eq	Check the compatibility of Bracket.switched and the binary mask at each site.
+OctahedronBracket	64	Octahedron.bracket	Combine phase and switched_eq to prove the square identity in every switch context.
+Octahedron	9	Octahedron.presented	Bundle valid and bracket at every starting vector.
+Octahedron	14	Octahedron.counterexample	Combine the positive presentation and the universally quantified no_completion.
+OctahedronRank	11	Octahedron.uncorrected	Use Count.two_le, Count.project and linear-map injectivity for rank, then bound the edge kernel by evaluation at zero.
+OctahedronRank	57	Octahedron.nonzero_cut	The indicator of sites 0,2,4 is in the adjacency kernel and its cut is nonzero.
+OctahedronRank	61	Octahedron.cost_eq	Project the cost clause required by actual_fibre.
+OctahedronRank	63	Octahedron.delta_one	Use the explicit nonzero cut to determine the branch of delta.
+OctahedronRank	67	Octahedron.witness_test	Check the cut value exactly as 2 modulo 4.
+OctahedronCount	19	Octahedron.actual_fibre	Use the original cost calculation and corrected short_count at all roots and starts.

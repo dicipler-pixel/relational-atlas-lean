@@ -17,7 +17,7 @@ fibre of distinct natural-valued tables. Its exact size and an optimal list
 of off-root supplementary edge observations are specified below. The graphs
 and evaluations are explicit. No uniqueness of the drawing or knot is claimed.
 
-This file fixes every definition directly using Mathlib. Its five open proof
+This file fixes every definition directly using Mathlib. Its thirteen open proof
 slots are the Comparator targets. The solution imports the native finite theory.
 -/
 @[expose] public section
@@ -297,3 +297,85 @@ theorem exact_sharpness (m : ℕ) :
     ∀ (r : Site m) (x : Site m → F),
       Nat.card (fits r (low (magnitude m) x)) = 2 ^ m := by sorry
 end Knot.Protocol
+
+namespace Knot.Cut
+/-- Nonnegative representative lifted from the binary field. -/
+def lift (x : Bit) : Four := (x.val : Four)
+variable {ι : Type*} [Fintype ι]
+/-- Binary kernel of adjacency. -/
+def Kernel (A : ι → ι → Bit) (v : ι → Bit) : Prop :=
+  ∀ i, (∑ j, A i j * v j) = 0
+
+/-- Size modulo four of the cut from the support of v to its complement. -/
+def cut (A : ι → ι → Bit) (v : ι → Bit) : Four :=
+  ∑ i, ∑ j, lift (A i j) * lift (v i) * (1 - lift (v j))
+end Knot.Cut
+
+namespace Knot.Drift
+open Count Response
+variable {ι : Type} [Fintype ι]
+/-- Lose one bit precisely if a kernel vector cuts a nonmultiple of four edges. -/
+def delta (A : ι → ι → F) : ℕ := by
+  exact @ite ℕ (∃ v : ι → F, Cut.Kernel A v ∧ Cut.cut A v ≠ 0)
+    (Classical.propDecidable _) 1 0
+
+/-- The correction is at most one bit. -/
+theorem delta_le_one (A : ι → ι → F) : delta A ≤ 1 := by sorry
+
+variable {A : ι → ι → F} {D : (ι → F) → ℕ} [DecidableEq ι]
+/-- Two starts agree at every low entry precisely for these graph periods. -/
+theorem low_iff (hd : Presented A D) (u v : ι → F) :
+    low D u = low D v ↔ Cut.Kernel A (u - v) ∧ Cut.cut A (u - v) = 0 := by sorry
+end Knot.Drift
+
+namespace Knot.Corrected
+open Count Response
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+    {A : ι → ι → F} {D : (ι → F) → ℕ}
+
+/-- Subtracting the correction never requires truncation for a presented system. -/
+theorem delta_le_cost (hd : Presented A D) : Drift.delta A ≤ cost A := by sorry
+
+/-- Exact short count among all presentations without assuming a completion. -/
+theorem short_count (hd : Presented A D) (r : ι) (x : ι → F) :
+    Nat.card (Protocol.fits r (low D x)) = 2 ^ (cost A - Drift.delta A) := by sorry
+
+/-- A single off-root choice works at every start with the corrected length. -/
+theorem optimal_selection (hd : Presented A D) (r : ι) :
+    ∃ g : Fin (cost A - Drift.delta A) → Protocol.Edge A r,
+      ∀ x, Set.InjOn (fun (t : Finset ι → ℕ) l =>
+        OffRoot.extra t (g l).val.1 (g l).val.2) (Protocol.fits r (low D x)) := by sorry
+
+/-- Necessity and sufficiency among arbitrary fixed-length encodings. -/
+theorem minimum (hd : Presented A D) (r : ι) (x : ι → F) (l : ℕ) :
+    Nonempty (↥(Protocol.fits r (low D x)) ↪ (Fin l → F)) ↔
+      cost A - Drift.delta A ≤ l := by sorry
+end Knot.Corrected
+
+namespace Octahedron
+/-- The octahedral graph, with opposite vertices paired consecutively. -/
+def mat (i j : Fin 6) : ZMod 2 := if i.val / 2 = j.val / 2 then 0 else 1
+
+/-- Half the sum of the signs on one opposite pair. -/
+def pair (x : Fin 6 → ZMod 2) (i j : Fin 6) : ℤ := 1 - (x i).val - (x j).val
+
+/-- Absolute value of the six-site signed lift. -/
+def mag (x : Fin 6 → ZMod 2) : ℕ :=
+  let a := pair x 0 1
+  let b := pair x 2 3
+  let c := pair x 4 5
+  (1 - 4 * (a*b + a*c + b*c)).natAbs
+
+/-- All representation laws hold, yet there is no diagonal completion. -/
+theorem counterexample :
+    Knot.Response.Presented mat mag ∧ ¬ ∃ p, Knot.Cut.Completion mat p := by sorry
+end Octahedron
+
+namespace Octahedron
+open Knot
+/-- Three uncorrected bits, one bit of correction, four tables at every start. -/
+theorem actual_fibre :
+    Count.cost mat = 3 ∧ Drift.delta mat = 1 ∧
+    ∀ (r : Fin 6) (x : Fin 6 → Count.F),
+      Nat.card (Protocol.fits r (Response.low mag x)) = 4 := by sorry
+end Octahedron

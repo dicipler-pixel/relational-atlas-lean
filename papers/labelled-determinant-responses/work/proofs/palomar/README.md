@@ -1,18 +1,20 @@
 # How many extra bits determine a labelled response?
 
-This standalone Lean 4 project compares five precise statements from the [27 December 2026 manuscript](https://github.com/dicipler-pixel/relational-atlas-lean/blob/3b7a86cb4e9aa7d0308a61e66f67e57c1017f882/papers/labelled-determinant-responses/FINAL-PAPER.md). It concerns tables on **the same labelled finite set**. Multiple visit words and different knot types can share such data. This is a local verification candidate. No registration, priority, independent human review or external acceptance is claimed.
+This standalone Lean 4 project compares thirteen precise statements. Five come from the [27 December 2026 manuscript](https://github.com/dicipler-pixel/relational-atlas-lean/blob/3b7a86cb4e9aa7d0308a61e66f67e57c1017f882/papers/labelled-determinant-responses/FINAL-PAPER.md). Eight more address the correction and six-site example in the 28 December revision. The subject is tables on **the same labelled finite set**. Multiple visit words and different knot types can share such data. This is a local verification candidate. No registration, priority, independent human review or external acceptance is claimed.
+
+The [local verification receipt](verification.json) covers all thirteen serialized targets. NanoDa and the Lean kernel accepted the solution through the stock Comparator. The independent con-ron run also passed. A fresh network-resolved Lake build and official registry review remain open.
 
 ## What counts as data
 
 Fix a finite type of sites and one omitted site $r$. A table assigns a natural magnitude to each subset of switches. The short record has $1+\binom n2$ entries, namely the empty set, each singleton away from $r$ and every distinct pair away from $r$. For a positive odd magnitude $d$, the four-valued code is $(d-1)/4$ when $d$ is 1 modulo 4 and $-(d+1)/4$ otherwise, reduced modulo 4. The low record reduces those values again modulo 2. The Lean definition is total on all natural numbers. It uses the second formula on even inputs as well.
 
-The first input contract, `Bracket.Represents`, requires a zero diagonal, mirror symmetry, the signed mixed differences and a square identity with the explicit integer bracket sum. In that sum the paired states contribute only for trivial binary kernels. For counting, `Response.Presented` requires the representation at every starting vector. The reference system must separately admit a vector $p$ satisfying
+The first input contract, `Bracket.Represents`, requires a zero diagonal, mirror symmetry, the signed mixed differences and a square identity with the explicit integer bracket sum. In that sum the paired states contribute only for trivial binary kernels. For counting, `Response.Presented` requires the representation at every starting vector. For the first count and supplement results the reference system must separately admit a vector $p$ satisfying
 $$
 \sum_k A_{ik}A_{kj}=A_{ij}+A_{ij}p_j+p_iA_{ij}
 $$
-over the binary field. No assertion here eliminates this assumption. The matrix and code hypotheses are mathematical inputs. Constructing them from a topological diagram is a different obligation.
+over the binary field. The later corrected count applies to every presentation, including examples that fail this assumption. The matrix and code hypotheses are mathematical inputs. Constructing them from a topological diagram is a different obligation.
 
-## What the five targets establish
+## The first five targets
 
 | Manuscript | Lean target | Exact conclusion |
 | --- | --- | --- |
@@ -30,18 +32,39 @@ $$
 $$
 The selection checks this explicit finite model. The spherical drawing, identification of its visit word, a regular projection for every $q$, knot group and Alexander interpretations all require separate proof.
 
-## Why the proof works
+## Why the first five results hold
 
 1. The quaternary short differences recover the graph and compare signs up to componentwise complementation. This ambiguity leaves every switched bracket square fixed. Natural square roots give equality of the magnitudes.
 2. The low differences first determine the matrix. Over a fixed matrix the two linear maps are adjacency and the signed edge difference. Restricting the latter to the adjacency kernel and applying rank-nullity counts distinct tables instead of sign assignments. The kernel of every edge difference consists of functions constant on connected components.
 3. The row identities recover any missing incident coordinate on the residual space. A separating choice of coordinate functionals can therefore avoid the omitted site. Cardinality proves the matching lower bound even for arbitrary encodings.
 4. For the two-hub family, the native enumeration of regular bracket states and the signed lift supply the presentation. The explicit diagonal supplies the completion. Rank two and connectivity turn the bound into equality.
 
+## When the correction matters
+
+For a binary vector $v$, the cut counts edges from the support of $v$ to its complement. Define $\delta(A)$ to be 1 if some $v$ with $Av=0$ has cut size nonzero modulo four, and zero otherwise. The corrected length is $k(A)-\delta(A)$. It depends only on the graph. It is unnecessary to supply a completion to apply the following results from [the revised manuscript, §§4.3–4.4](https://github.com/dicipler-pixel/relational-atlas-lean/blob/2a1823d1d5c615671b529d6b1234d4f83dae92ff/papers/labelled-determinant-responses/work/proofs/PAPER.md).
+
+| Additional target | What it checks |
+| --- | --- |
+| `Knot.Drift.delta_le_one` | The graph test takes at most one bit. |
+| `Knot.Drift.low_iff` | Two starts in a presentation give the same low record at every switch exactly when their difference is in the adjacency kernel and cuts a multiple of four edges. |
+| `Knot.Corrected.delta_le_cost` | For a presented system the correction never exceeds the original exponent. Natural subtraction removes no negative case here. |
+| `Knot.Corrected.short_count` | With a designated site, exactly $2^{k-\delta}$ distinct complete tables from all presentations fit a given attainable short low record. |
+| `Knot.Corrected.optimal_selection` | There is one choice of $k-\delta$ off-root edge coordinates separating every such fibre, chosen before the starting signs. |
+| `Knot.Corrected.minimum` | An arbitrary fixed-length binary embedding of one such fibre exists exactly at lengths at least $k-\delta$. |
+| `Octahedron.counterexample` | The explicit six-site system on the octahedral graph $K_{2,2,2}$ satisfies every presentation law and has no completion. |
+| `Octahedron.actual_fibre` | Its original cost is 3, its correction is 1 and each attainable short low record admits exactly four tables, at all starts and omitted sites. |
+
+The difference of the low baseline at $v$ and at zero restricts to a binary linear form on the adjacency kernel. Twice this difference, interpreted modulo four, equals the cut size. The true period subspace is the kernel of that form, so its codimension is precisely $\delta$. The full-table periods are still the componentwise constants. Their inclusion in the true period subspace justifies the corrected subtraction. Restricting the edge-difference map to that smaller subspace gives the same separation proof with the corrected dimension. A completion forces the correction to vanish by the native kernel-cut theorem.
+
+For the octahedral graph, make each consecutive pair an independent set and join every vertex to all vertices outside its pair. Let $a,b,c$ be half the sums of the two signs in each pair. Use the magnitude $|1-4(ab+ac+bc)|$. The solution checks exactly which diagonals survive in the graph bracket and evaluates their real and imaginary sums separately. It checks the mirror and mixed laws and derives the contradiction to completion on a triangle. Selecting sites $0,2,4$ gives a kernel vector with six cut edges. The magnitudes at zero and there are 11 and 1, with different low bits. This example concerns the abstract model. It is excluded as a classical projection by the completion condition.
+
+The comparison covers this six-site witness. The broader even-expansion construction and the claim that six is the first failing size remain separate mathematical or computational results.
+
 ## Independent statement and provenance
 
-`Challenge.lean` defines the entire statement vocabulary from Mathlib and has exactly five intentional proof holes. It imports no project module. `Solution.lean` imports the substantive proof closure through `Knot.Protocol`. Three compared proofs already exist there. Two new declarations assemble the exact short-fibre and sharpness conjunctions. Both modules use the same declaration names and must be elaborated separately.
+`Challenge.lean` defines the entire statement vocabulary from Mathlib and has exactly thirteen intentional proof holes. It imports no project module. `Solution.lean` imports the substantive proof closure through `Knot.Protocol`. The earlier project supplies five statements and proofs. The solution imports the new binary-period, optimality and octahedron modules through `OctahedronCount`. Both modules use the same declaration names and must be elaborated separately.
 
-[declarations.tsv](declarations.tsv) maps every statement definition and theorem to its solution source. [sources.tsv](sources.tsv) lists the 22 native modules in build order and records both source hashes. Twenty files are byte-identical to their original sources. Two add the same field-instance import, keeping proof text unchanged. The builder knew the earlier proof sources. Independence concerns the statement import graph and the verifier. The binder-order correction and all failed comparison attempts are recorded in [AUDIT.md](AUDIT.md).
+[declarations.tsv](declarations.tsv) maps every statement definition and theorem to its solution source. [sources.tsv](sources.tsv) lists the 22 native modules and nine additional modules in build order and records both source hashes. Of the original 22 files, twenty are byte-identical to their original sources. Two add the same field-instance import, keeping proof text unchanged. The builder knew the earlier proof sources. Independence concerns the statement import graph and the verifier. The binder-order correction and all failed comparison attempts are recorded in [AUDIT.md](AUDIT.md).
 
 ## Reproduce
 
@@ -63,6 +86,6 @@ con-ron --verified --jobs=2 "$work/Solution.jsonl"
 lake env python3 replay.py negative "$work"
 ```
 
-The negative control requires the specific statement mismatch for $n-4$. Its failure cannot count as a success if the verifier merely fails to launch. For a separate verification host copy only the exports, configuration and manifest to a fresh directory there, check each hash against the build receipt, then run `lake comparator --challenge-from-export Challenge.jsonl --solution-from-export Solution.jsonl` in that directory. An export check validates those serialized declarations. Linking them to source requires the separate build and hash record.
+The three negative controls require specific mismatches for $n-4$, removing the correction, and dropping pairs from the record. A failure to launch does not count. Running `python3 controls.py` independently checks the finite examples in [controls.json](controls.json). For a separate verification host copy only the exports, configuration and manifest to a fresh directory there, check each hash against the build receipt, then run `lake comparator --challenge-from-export Challenge.jsonl --solution-from-export Solution.jsonl` in that directory. An export check validates those serialized declarations. Linking them to source requires the separate build and hash record.
 
 The source is distributed under the repository's MIT license. [formalization.yaml](formalization.yaml) records authorship, automated assistance, source relationships, review status and scope.

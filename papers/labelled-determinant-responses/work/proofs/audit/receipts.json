@@ -8,7 +8,8 @@
     "archive_members": 637,
     "checked_manifest_members": 636,
     "native_archive": "e66df23c366ddd2ae750a2e829f055c841f358c7bc76d685ae1e35d93897c7a1",
-    "geometry": "db2a3d41ac8d7274bf97f5f0b926f8afb91f707f"
+    "geometry": "db2a3d41ac8d7274bf97f5f0b926f8afb91f707f",
+    "previous_proof_lane": "2a1823d1d5c615671b529d6b1234d4f83dae92ff"
   },
   "checks": [
     {
@@ -34,26 +35,29 @@
     },
     {
       "checker": "Clean source driver and Lean 4.35.0 kernel",
-      "command": "JOBS=2 python3 -B replay.py <new-output-directory>",
+      "command": "JOBS=3 python3 -B replay.py <new-output-directory> and final extension build, followed by lean -j1 audit/Replay.lean",
       "exit": 0,
-      "scope": "Pinned dependencies in LEAN_PATH. Fresh 199 native + 29 extensions. Per-file exits in build.tsv.",
-      "receipt": "efb2cfff9d9e689d67d41ae3a9004c55d0461f8404db4ff67b8b765775470784",
-      "build": "82b73db6398fdb48e482d14ca8a9e22dc78bf52fe0b74565f60a05beb285db78",
+      "scope": "This job started in an empty output directory. Stage 1 built 238 modules with an intermediate correction. Stage 2 retained 227 unaffected modules from that build after mandatory source-hash and dependency-closure checks. All 18 final correction modules were compiled from source with warningAsError. Public replay.py builds the final 245 in one pass. No earlier project build supplied any declaration.",
+      "receipt": "63c48a6e874d43cac82a9d890c6cd489496a765371882f2c4dfb4141d9768fd4",
+      "build": "dbdf9110b16458e7a82d1c06deb727971b2e7aad88293371d6f82605ab395ccb",
       "kernel_output": [
-        "external roots 72, project modules 228, constants 3883",
+        "external roots 73, project modules 245, constants 4060",
         "PASS all project declarations replayed",
-        "Clean combined replay passed 228"
-      ]
+        "Clean combined replay passed 245"
+      ],
+      "first_stage_log": "0dc9b164518d5b4bb685152b5cb353864bd51e6d21dd02be07224c676b2dc190",
+      "second_stage_driver": "60b81c004fba728a46b32c95f36d01deb2545b3f1e356747a2e3dbcdca7df7f8",
+      "public_replay": "9f62ec8722f179a901ba0984006935b2dbe4a8b0cc3a7d10de0e68617eaa70c6"
     },
     {
       "checker": "Lean.collectAxioms over every project constant",
       "command": "lean -j1 FullInspect.lean",
       "exit": 0,
       "scope": "Prepend imports from modules.txt to audit/Inspect.lean, then pipe the result to audit/inventory.py. Includes generated declarations. The two check-only modules have no declarations.",
-      "declarations": 3883,
-      "theorem_kind_including_generated": 2598,
-      "modules_with_declarations": 226,
-      "output": "e8917e6c4ff2ae53513a9a06b97c6be2a7de22894d71db70ef680683ecb84291",
+      "declarations": 4060,
+      "theorem_kind_including_generated": 2744,
+      "modules_with_declarations": 243,
+      "output": "9a6180887616dfb5bed8b00a723c2bb4ed7459a456032ce8ee4f0d020255d0c2",
       "allowed": [
         "propext",
         "Classical.choice",
@@ -64,14 +68,14 @@
       "checker": "Stock Comparator, isolated guest and two kernels",
       "command": "lake comparator --challenge-from-export Challenge.jsonl --solution-from-export Solution.jsonl",
       "exit": 0,
-      "scope": "Five finite targets only. See palomar/verification.json.",
-      "receipt": "d20d9bc0fb08978d984e6e109bce881331f1395722a8bf4cf39dfbe861104c1a"
+      "scope": "Thirteen finite targets only, independent offline export comparison. See palomar/verification.json.",
+      "receipt": "18eaac45ffa084c5ba83900429f96b4cff6fc2e14e8aa6340bc784e9f9d011da"
     },
     {
       "checker": "Host Comparator statement precheck",
       "command": "lake comparator --challenge-from-export <altered-2-to-1> --solution-from-export Solution.jsonl",
       "exit": 1,
-      "scope": "Expected negative. error: Const does not match between challenge and target 'Knot.Short.agree'",
+      "scope": "Historical negative from prior five-target edition. Expected negative. error: Const does not match between challenge and target 'Knot.Short.agree'",
       "altered_source": "44f72eb598f11630d45d207eae03c7644c64ea6f337457c395f1d31d838f9d48",
       "altered_export": "7c6e25a9ed4ca3820ab253fc5a864b97568a942e5b1eaef88b54d0d717ad326d",
       "receipt": "1a94759e05334aa9fdcd7c8a2137f9819bd6cd3ae5020403697d7af717d6775b"
@@ -102,10 +106,47 @@
       "checker": "Pandoc/Tectonic, PyMuPDF, Pillow and visual inspection",
       "command": "See README.md manuscript build",
       "exit": 0,
-      "scope": "29 pages and five figures. Preserved text and table of contents, no text outside checked bounds.",
-      "markdown": "cef2060ccc11af8215265b3c98fa2c01ca2172573570d8769d66147eba024b81",
-      "pdf": "e9c5c463ae0d7e56600ea2788868ebdd564870ea43f77facdd1d1be2976ce17d",
-      "before_indexing": "6950c8e101124216bd6c40fc5a7dcba392c99f6cffcd728a388bd8ba5aab1feb"
+      "scope": "32 pages and six figures. Identical extracted text and outline before and after palette packing. Text inspected for clipping.",
+      "markdown": "7c10ac90ffe7e6112204e53417843467438cb6adb45e0fbd2956c490fa6beba0",
+      "pdf": "8af5f92581f43ed29f92f7aab0d2447cf7b61c530e34dab216da2a87817dbcf8",
+      "before_indexing": "e467ad14ab8a88468f64b55a6dcd3bd6e19491524281add8efeecaaec58bea7e"
+    },
+    {
+      "checker": "Integration replay with C++17 or Python 3",
+      "command": "Orbit9 and Cross9 per controls/README.md",
+      "exit": 0,
+      "scope": "All 268435456 labelled even graphs on nine sites through two orbit enumerations, 140 exceptional orbits, all correction witnesses matched.",
+      "files": {
+        "Orbit9.cpp": "adf7d89943d3d22f19b8b2de6d9fa7bd6108a71c5e0575c5b1a4e396f35fa977",
+        "Cross9.cpp": "af097b003da7cb7f9a23e6a521dbb87872915e41a67cb5d8a29275e2624a62d0",
+        "orbit9.csv": "5050dd83f5765cf8028f002795f548c48b844e26c3dc7997fe9d8bdc1715a94a",
+        "orbit9-exceptions.csv": "85d1975c49924e9a96a431e791e3dcf4593964b2322df7664934b8ffe48b0203"
+      }
+    },
+    {
+      "checker": "Integration replay with C++17 or Python 3",
+      "command": "python3 -B edge_audit.py, break_octahedron.py, mutation_masks.py, Disjoint.py per controls/README.md",
+      "exit": 0,
+      "scope": "18,523 edge lists, six-site mutations and the joined 4096 by 4096 test.",
+      "files": {
+        "edge_audit.py": "54291663f45e4735f7995a703e82e8531fe9fc6f0bcc62b5b367346392d934a7",
+        "edge_audit.json": "a47340a90f4f696f52e4671d248f71e1f4d1f418f67ba6fb233ffa3c87d7d86f",
+        "break_octahedron.py": "4f6f69b6edcd98c9a8a1f9d303cfaea8515ee0e30669fb4de272207495925baa",
+        "break_octahedron.json": "866f0a3139690d2ed4efa64859d581afcaa755ee028cc6cc3f62e55afc189ed0",
+        "mutation_masks.py": "9acccf31daf4aa5a6c6755470eb44f5001f1336da0baff348e47e43a15a91d11",
+        "mutation_masks.json": "2748f4b80bba5bd9b77d36ee2ff913c020c6fff2719d8c27bd8c5febd48237bf",
+        "Disjoint.py": "39198e97b1333d724204967bab794dc53c1ac2db39ba0dbb443040282d7a094b",
+        "disjoint.json": "0ef6f2f6eaca86d0c41cb47cd3840612faceb381df9dcea5cdbc1d5859717eaf"
+      }
+    },
+    {
+      "checker": "Standalone Lean 4.35.0 kernel, one thread",
+      "command": "LEAN_NUM_THREADS=1 leanchecker --from-export Solution.jsonl",
+      "exit": 0,
+      "scope": "Separate direct replay on the same serialized solution after checking all three inputs against exports.sha256.",
+      "solution_export": "f3b5e4072ff1ae8a888944f73d63d30a42f26ec9fec6985bd76e374877799aae",
+      "receipt": "cd914060166fca40d8152179feebdb23ad15692d41681ee343ea836b0180b56b",
+      "result": "Lean default kernel accepts the solution"
     }
   ]
 }

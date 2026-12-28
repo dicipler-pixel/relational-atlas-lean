@@ -65,7 +65,7 @@ def compile_exports(work, env):
         prefix = f"'{name}' depends on axioms: ["
         if not line.startswith(prefix) or not line.endswith(']'):
             raise SystemExit(f'Unexpected axiom report for {name}')
-        if set(line[len(prefix):-1].split(', ')) != set(CONFIG['permitted_axioms']):
+        if set(line[len(prefix):-1].split(', ')) - set(CONFIG['permitted_axioms']):
             raise SystemExit(f'Axiom mismatch for {name}')
     (work / 'manifest').write_text(''.join(
         f'{digest(work / f)}  {f}\n' for f in ['Challenge.jsonl', 'Solution.jsonl', 'comparator.json']))
@@ -80,15 +80,14 @@ def verify(work):
         '--solution-from-export', 'Solution.jsonl', cwd=work)
 
 
-def negative(work, env):
-    """Change only the claimed bound, preserving all five target names."""
+def negative_case(work, env, old, changed, target):
+    """Require a specific rejection while preserving all target names."""
     with tempfile.TemporaryDirectory() as d:
         here = Path(d)
-        old = 'cost A ≤ Fintype.card ι - 3'
         challenge = (ROOT / 'Challenge.lean').read_text()
         if challenge.count(old) != 1:
-            raise SystemExit('Cannot locate bound')
-        (here / 'Challenge.lean').write_text(challenge.replace(old, old[:-1] + '4'))
+            raise SystemExit('Cannot locate the statement or definition to perturb')
+        (here / 'Challenge.lean').write_text(challenge.replace(old, changed))
         env['LEAN_PATH'] = str(here) + os.pathsep + env['LEAN_PATH']
         env['EXPORT_DIR'] = str(here)
         run('lean', '-j1', '-o', 'Challenge.olean', 'Challenge.lean', cwd=here, env=env)
@@ -97,8 +96,18 @@ def negative(work, env):
                                  '--solution-from-export', 'Solution.jsonl'], cwd=work, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         print(result.stdout)
-        if result.returncode != 1 or "statement do not match: 'Knot.Protocol.short_fibre'" not in result.stdout:
+        if result.returncode != 1 or f"'{target}'" not in result.stdout:
             raise SystemExit('Negative control did not fail for the intended reason')
+
+
+def negative(work, env):
+    cases = [
+        ('cost A ≤ Fintype.card ι - 3', 'cost A ≤ Fintype.card ι - 4', 'Knot.Protocol.short_fibre'),
+        ('2 ^ (cost A - Drift.delta A) := by sorry', '2 ^ cost A := by sorry', 'Knot.Corrected.short_count'),
+        ('s.card ≤ 2 → a s = b s', 's.card ≤ 1 → a s = b s', 'Knot.Short.agree'),
+    ]
+    for a, b, target in cases:
+        negative_case(work, env.copy(), a, b, target)
 
 
 if __name__ == '__main__':
